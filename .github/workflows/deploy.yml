@@ -24,7 +24,7 @@ jobs:
           sudo apt-get install -y -qq fonts-noto-cjk libreoffice-impress zip > /dev/null
           pip install -q python-pptx reportlab pillow weasyprint
       - name: Generate 56 lessons materials
-        run: ./build_materials.sh
+        run: bash build_materials.sh
       - name: Publish release assets
         env:
           GH_TOKEN: ${{ github.token }}
