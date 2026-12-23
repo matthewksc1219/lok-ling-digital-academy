@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-23",
+  "note": "社區免費課程資訊，資料以主辦機構官方公布為準。更新時改呢個檔，再同步 index.html 入面 COMMUNITY_COURSES。",
+  "courses": [
+    {"org":"香港中文大學賽馬會老年學研究所","name":"大數據基礎應用（長者進階數碼培訓計劃）","target":"60歲或以上、具基本數碼知識、自備智能手機","format":"Zoom網上課堂（粵語，共3堂）","dates":"2027年1月15、22、29日下午3時至5時","deadline":"2026-12-23T17:00:00+08:00","url":"https://www.ioa.cuhk.edu.hk/images/cuict/index.html","verified":"2026-12-23"},
+    {"org":"香港理工大學樂齡與家庭研究中心","name":"智齡新程：暢遊資訊及通訊科技終身學習課程（第三期）","target":"60歲或以上、具基本數碼知識、自備智能手機","format":"實體（多區）及網上課程","dates":"2026年12月至2027年2月","deadline":"2026-11-17T23:59:00+08:00","url":"https://www.polyu.edu.hk/apss/iaa/hk/research/projects/dei/2026-2028-dpo-new/","verified":"2026-12-23"},
+    {"org":"數字政策辦公室「友智識」","name":"樂齡IT易學站＋社區支援點數碼培訓","target":"60歲或以上長者","format":"網上自學＋全港社區支援點","dates":"長期提供，時間以官方網站為準","deadline":null,"url":"https://www.it2.gov.hk/tc/about_smart_silver/index.php","verified":"2026-12-23"},
+    {"org":"香港中文大學賽馬會老年學研究所","name":"長者進階數碼培訓計劃（15個免費課程，兩年期）","target":"60歲或以上、具基礎數碼知識","format":"網上／實體，視乎課程","dates":"分批推出，留意下一輪報名","deadline":null,"url":"https://www.ioa.cuhk.edu.hk/images/cuict/index.html","verified":"2026-12-23"},
+    {"org":"香港理工大學樂齡與家庭研究中心","name":"智齡新程計劃（2026-2028，分7期，15款課程）","target":"60歲或以上、具基本數碼知識","format":"實體（12間長者中心）及網上","dates":"分期推出，留意下期報名","deadline":null,"url":"https://www.polyu.edu.hk/apss/iaa/hk/research/projects/dei/2026-2028-dpo-new/","verified":"2026-12-23"}
+  ]
+}

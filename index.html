@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0B4F4A"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>樂齡數碼學堂｜年長資訊科技教育</title>
+<style>
+:root{
+  --fs:18px; --bg:#eef4f2; --surface:#ffffff; --surface2:#e3efe9; --ink:#17302e; --muted:#4d6661;
+  --teal:#0e5a55; --teal2:#0a423f; --amber:#e8a13a; --amber-soft:#fdf0d8; --line:#c9dcd4;
+  --danger:#b3261e; --danger-bg:#fdecea; --ok:#146c43; --ok-bg:#e6f4ec; --radius:20px;
+  --shadow:0 4px 18px rgba(14,60,55,.10);
+}
+body.dark{
+  --bg:#10201e; --surface:#1a2f2c; --surface2:#233d39; --ink:#eef6f3; --muted:#b9cec8;
+  --teal:#5ec4b8; --teal2:#8fd8cd; --amber:#f0b95c; --amber-soft:#3a2f18; --line:#33514c;
+  --danger:#ffb4ab; --danger-bg:#3d1d1a; --ok:#8fd6ae; --ok-bg:#173528; --shadow:0 4px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+html,body{max-width:100%;overflow-x:hidden}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:var(--fs);line-height:1.75;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+body.simple{--fs:22px}
+body.font-large{--fs:20px} body.font-xl{--fs:23px}
+body.simple.font-large{--fs:24px} body.simple.font-xl{--fs:26px}
+a{color:var(--teal);font-weight:700}
+button{font:inherit;cursor:pointer;max-width:100%;white-space:normal;text-align:center}
+img,svg{max-width:100%}
+h1,h2,h3,p,li,span,a{overflow-wrap:break-word}
+:focus-visible{outline:4px solid var(--amber);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+
+/* header */
+header.top{background:var(--teal2);color:#fff;padding:22px 0 18px}
+body.dark header.top{background:#0a2422}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--amber);display:grid;place-items:center;font-size:32px;font-weight:900;color:#3a2a08;flex:none}
+.brand h1{margin:0;font-size:calc(var(--fs)*1.9);line-height:1.25;letter-spacing:.02em}
+.brand p{margin:2px 0 0;color:#d7ebe5;font-size:calc(var(--fs)*.95)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.tool-btn{min-height:56px;padding:10px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:800}
+.tool-btn[aria-pressed="true"]{background:var(--amber);color:#3a2a08;border-color:var(--amber)}
+.seg{display:flex;flex-wrap:wrap;justify-content:center;max-width:100%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);border-radius:999px;overflow:hidden}
+.seg button{min-height:56px;padding:8px 18px;background:transparent;border:0;color:#fff;font-weight:800}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--teal2)}
+body.dark .seg button[aria-pressed="true"]{color:#0a2422}
+.tool-label{color:#d7ebe5;font-weight:700}
+
+/* nav */
+nav.main{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 6px}
+nav.main button{min-height:56px;padding:10px 20px;flex:1 1 auto;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+nav.main button[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:#fff}
+body.dark nav.main button[aria-current="page"]{color:#0a2422}
+body.simple nav.main .nav-secondary{display:none}
+body.simple .secondary{display:none!important}
+
+/* hero */
+.hero{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:30px 28px;margin-top:18px;box-shadow:var(--shadow)}
+.hero .calm{font-size:calc(var(--fs)*1.45);font-weight:900;line-height:1.5;margin:0 0 10px}
+.hero p{margin:0;color:var(--muted);max-width:42em}
+.hero .amber-dot{color:var(--amber)}
+.progress-line{margin-top:20px;background:var(--surface2);border-radius:16px;padding:16px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.bar{height:18px;background:var(--line);border-radius:999px;overflow:hidden;flex:1 1 220px}
+.bar>i{display:block;height:100%;background:var(--teal);border-radius:999px;transition:width .3s}
+
+h2.section{font-size:calc(var(--fs)*1.4);margin:36px 0 6px;line-height:1.4}
+.sub{color:var(--muted);margin:0 0 18px}
+
+/* category cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:18px}
+.cat-card{text-align:left;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:24px;min-height:56px;color:var(--ink);box-shadow:var(--shadow);width:100%}
+.cat-card:hover{border-color:var(--teal)}
+.cat-icon{width:60px;height:60px;border-radius:16px;background:var(--surface2);display:grid;place-items:center;margin-bottom:14px}
+.cat-icon svg{width:34px;height:34px;stroke:var(--teal);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cat-card h3{margin:0 0 6px;font-size:calc(var(--fs)*1.2);line-height:1.4}
+.cat-card p{margin:0 0 14px;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.pill{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:3px 14px;font-size:calc(var(--fs)*.88);font-weight:700}
+.pill.teal{background:var(--surface2)}
+.go{margin-top:16px;font-weight:900;color:var(--teal)}
+
+/* search + course list */
+.searchbox{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0;max-width:100%}
+.searchbox>*{min-width:0;max-width:100%}
+.searchbox input{flex:1 1 240px;min-width:0;min-height:60px;font:inherit;padding:12px 20px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.chips button{min-height:56px;padding:8px 20px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+.chips button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+body.dark .chips button[aria-pressed="true"]{color:#0a2422}
+.lesson-list{display:grid;gap:14px}
+.lesson-row{display:flex;gap:16px;align-items:center;background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:20px 22px;width:100%;text-align:left;color:var(--ink)}
+.lesson-row:hover{border-color:var(--teal)}
+.lesson-row .num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-weight:900;color:var(--teal)}
+.lesson-row.done .num{background:var(--ok-bg);color:var(--ok)}
+.lesson-row>span{min-width:0}
+.lesson-row h3{margin:0;font-size:calc(var(--fs)*1.08);line-height:1.45}
+.lesson-row p{margin:2px 0 0;color:var(--muted);font-size:calc(var(--fs)*.92)}
+.lesson-row .arrow{margin-left:auto;font-size:1.4em;color:var(--teal);flex:none}
+.empty{background:var(--surface);border:2px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center}
+.empty .chips{justify-content:center;margin:16px 0 0}
+
+/* buttons */
+.btn{min-height:56px;padding:12px 26px;border-radius:16px;border:2px solid var(--teal);background:var(--teal);color:#fff;font-weight:900}
+body.dark .btn{color:#0a2422}
+.btn.ghost{background:var(--surface);color:var(--teal)}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:#3a2a08}
+.btn[aria-pressed="true"]{background:var(--amber);border-color:var(--amber);color:#3a2a08}
+.btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.back-btn{min-height:56px;padding:10px 22px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800;margin:20px 0 4px}
+
+/* lesson detail */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-top:18px}
+.card h2{margin:0 0 8px;font-size:calc(var(--fs)*1.5);line-height:1.4}
+.card h3{font-size:calc(var(--fs)*1.15);margin:28px 0 10px}
+.goal{background:var(--surface2);border-radius:16px;padding:18px 22px;margin-top:18px}
+ol.steps{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:14px}
+ol.steps li>span{min-width:0}
+ol.steps li{counter-increment:step;display:flex;gap:16px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+ol.steps li::before{content:counter(step);flex:none;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-size:1.05em}
+body.dark ol.steps li::before{color:#0a2422}
+.callout{border-radius:16px;padding:18px 22px;margin-top:18px}
+.callout.tip{background:var(--amber-soft)}
+.callout.safe{background:var(--danger-bg);color:var(--ink)}
+.callout.ok{background:var(--ok-bg)}
+.callout strong{display:block;margin-bottom:4px}
+.faq{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
+.faq p{margin:6px 0}
+
+/* anti-scam */
+.scam-hero{background:var(--danger-bg);border:2px solid var(--danger);border-radius:26px;padding:28px;margin-top:18px}
+.scam-hero h2{margin:0 0 8px;font-size:calc(var(--fs)*1.6);color:var(--danger)}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:18px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:16px;margin-top:18px}
+.two .card{margin-top:0}
+.three .card{margin-top:0}
+.three .big{font-size:calc(var(--fs)*1.25);font-weight:900;line-height:1.45}
+.q-group{margin-top:22px}
+.q-group h3{margin:0 0 10px}
+.opt-row{display:flex;flex-wrap:wrap;gap:10px}
+.opt-row button{min-height:56px;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:800}
+.opt-row button[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+body.dark .opt-row button[aria-pressed="true"]{color:#0a2422}
+#scamResult{margin-top:20px}
+
+/* simple mode main tasks */
+.simple-tasks{display:none}
+body.simple .simple-tasks{display:grid;gap:14px;margin-top:20px}
+.simple-tasks button{min-height:76px;font-size:calc(var(--fs)*1.1);font-weight:900;border-radius:20px;border:2px solid var(--teal);background:var(--surface);color:var(--ink);text-align:left;padding:16px 24px}
+
+.dl-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:18px 0 6px}
+.dl-tools .searchbox{flex:1 1 240px;min-width:0;margin:0}
+.dl-count{color:var(--muted);font-weight:700;margin:8px 0 14px}
+.sw-list{display:grid;gap:16px}
+.sw-card{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.sw-head{width:100%;min-height:76px;display:flex;gap:14px;align-items:center;text-align:left;background:var(--surface);border:0;color:var(--ink);padding:20px 22px}
+.sw-head:hover{background:var(--surface2)}
+.sw-head .sw-main{flex:1 1 auto;min-width:0}
+.sw-head h3{margin:0;font-size:calc(var(--fs)*1.18);line-height:1.4}
+.sw-head p{margin:3px 0 10px;color:var(--muted)}
+.sw-chev{flex:none;width:52px;height:52px;border-radius:50%;background:var(--surface2);color:var(--teal);display:grid;place-items:center;font-size:1.35em;font-weight:900}
+.sw-panel{border-top:2px solid var(--line);padding:8px 22px 22px}
+.sw-panel[hidden]{display:none}
+.sw-lesson{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--line)}
+.sw-lesson:last-of-type{border-bottom:0}
+.sw-lesson .num{flex:none;width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900}
+body.dark .sw-lesson .num{color:#0a2422}
+.sw-lesson .sw-lesson-main{flex:1 1 auto;min-width:0}
+.sw-lesson h4{margin:2px 0 4px;font-size:calc(var(--fs)*1.05);line-height:1.5}
+.sw-lesson p{margin:0 0 10px;color:var(--muted)}
+.ready-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ask-line{background:var(--amber-soft);border-radius:16px;padding:16px 20px;margin-top:16px;font-weight:800}
+@media(max-width:640px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .hero{padding:24px 20px}
+  .card{padding:22px 18px}
+  .scam-hero{padding:22px 18px}
+  .brand{gap:12px}.logo{width:56px;height:56px}
+  .toolbar{gap:8px}.tool-btn{padding:10px 16px}.seg button{padding:8px 14px}
+  nav.main{gap:8px}nav.main button{padding:10px 14px;flex:1 1 42%}
+  .lesson-row{padding:18px 16px;gap:12px}
+  .lesson-row .num{width:46px;height:46px}
+  .sw-head{padding:18px 16px;gap:10px}
+  .sw-panel{padding:4px 16px 18px}
+  .sw-lesson{gap:12px}.sw-lesson .num{width:46px;height:46px}
+  .sw-chev{width:46px;height:46px}
+  ol.steps li{padding:16px 14px;gap:12px}
+  .btn{padding:12px 20px}
+}
+footer{border-top:2px solid var(--line);margin-top:48px;padding:26px 0 10px;color:var(--muted)}
+footer p{margin:6px 0}
+.view{display:none}.view.active{display:block}
+.print-card{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:22px}
+  header.top,nav.main,footer,.no-print{display:none!important}
+  .wrap{max-width:none}
+  .view{display:none!important}
+  .print-card{display:block!important}
+  .print-card h1{font-size:34px}
+  .print-card li{margin-bottom:18px;font-size:24px;line-height:1.7}
+}
+
+body.contrast{--bg:#000;--surface:#000;--surface2:#111;--ink:#fff;--muted:#fff;--teal:#00e5cc;--deep:#00e5cc;--amber:#ffd400;--line:#fff}
+body.reduce-motion *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.big-choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:16px 0}
+.big-choice button{min-height:88px;font-size:1.3em}
+body.simple .teacher-only{display:none!important}
+.field{display:block;margin:16px 0;font-weight:800}
+.field input,.field select,.field textarea{display:block;width:100%;box-sizing:border-box;min-height:60px;font:inherit;font-weight:400;padding:12px 16px;margin-top:8px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink)}
+.src{color:var(--muted);font-size:calc(var(--fs)*.9);margin-top:10px}
+.qr-wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+.qr-wrap canvas{background:#fff;border:2px solid var(--line);border-radius:16px;max-width:100%;height:auto}
+.works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:16px}
+.work{border:2px dashed var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+.work .art{font-size:44px;line-height:1.2}
+table.pop{width:100%;border-collapse:collapse;margin-top:12px}
+table.pop th,table.pop td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}
+.eta-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;border-bottom:1px solid var(--line);padding:12px 0}
+body.contrast .card,body.contrast .hero{border-color:#fff}
+@media print{header,nav.main,.btn-row,.back-btn{display:none!important}body{background:#fff}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap" style="padding-bottom:0">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">樂</div>
+      <div>
+        <h1>樂齡數碼學堂</h1>
+        <p data-i18n="brandSub">年長資訊科技教育網站 · 慢慢學，唔使驚</p>
+      </div>
+    </div>
+    <div class="toolbar" aria-label="顯示設定">
+      <button class="tool-btn" id="simpleBtn" aria-pressed="false">簡易模式</button>
+      <span class="tool-label" id="fontLabel">字體大細</span>
+      <div class="seg" role="group" aria-labelledby="fontLabel">
+        <button data-font="standard" aria-pressed="true">標準</button>
+        <button data-font="large" aria-pressed="false">大</button>
+        <button data-font="xl" aria-pressed="false">特大</button>
+      </div>
+      <button class="tool-btn" id="darkBtn" aria-pressed="false">深色模式</button>
+      <span class="tool-label">語言</span>
+      <div class="seg" role="group" aria-label="語言 Language">
+        <button data-lang="tc" aria-pressed="true">繁體</button>
+        <button data-lang="sc" aria-pressed="false">简体</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div id="weatherBox" class="card" style="margin:12px 0;padding:14px 18px">🌤 天氣載入中…（香港天文台開放數據）</div>
+  <nav class="main" aria-label="主要選單">
+    <button data-nav="home" aria-current="page" data-i18n="navHome">首頁</button>
+    <button data-nav="courses" data-i18n="navCourses">全部課程</button>
+    <button data-nav="downloads" data-i18n="navDownloads">軟件下載</button>
+    <button data-nav="scam" data-i18n="navScam">防騙專區</button>
+    <button data-nav="mine" class="nav-secondary" data-i18n="navMine">我的學習</button>
+    <button data-nav="community" class="nav-secondary" data-i18n="navCommunity">社區支援</button>
+    <button data-nav="freecourses" class="nav-secondary" data-i18n="navFree">免費課程</button>
+    <button data-nav="supportpoints" data-i18n="navSupport">支援點</button>
+    <button data-nav="family" class="nav-secondary" data-i18n="navFamily">家人陪學</button>
+    <button data-nav="gov" class="nav-secondary" data-i18n="navGov">生活資訊</button>
+    <button data-nav="help" class="nav-secondary" data-i18n="navHelp">問答回饋</button>
+  </nav>
+
+  <!-- HOME -->
+  <main class="view active" id="view-home">
+    <section class="hero">
+      <p class="calm" data-i18n="heroCalm">唔使一次學晒，一日學一樣就夠。</p>
+      <p data-i18n="heroDesc">呢度用大字、慢步驟，陪你學手機、政府服務、防騙同聯絡家人。學唔識唔緊要，可以重複睇，冇人催你。</p>
+      <div class="simple-tasks">
+        <button data-goto="courses">📚 開始學一課</button>
+        <button data-goto="scam">🛡 防騙檢查：停一停，諗一諗</button>
+        <button data-goto="mine">⭐ 睇我學咗幾多</button>
+        <button data-goto="downloads">📥 軟件課程下載（14 個軟件 · 56 堂）</button>
+      </div>
+      <div class="progress-line secondary">
+        <strong id="homeProgressText">你完成咗 0 / 18 課（0%）</strong>
+        <div class="bar" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="homeBar"><i style="width:0%"></i></div>
+        <button class="btn amber" data-goto="mine">我的學習</button>
+      </div>
+    </section>
+
+    <h2 class="section" data-i18n="homePick">你想學邊樣？撳一個入去</h2>
+    <p class="sub" data-i18n="homePickSub">六個大分類，每類 3 課，每課大約 5 至 10 分鐘。</p>
+    <p class="sub" id="langNote" hidden></p>
+    <div class="grid" id="catGrid"></div>
+
+    <section class="card secondary">
+      <h3 style="margin-top:0">軟件課程下載：14 個軟件 · 56 堂</h3>
+      <p>Canva、豆包、剪映、美圖秀秀、港話通、微信、Zoom 等，每個軟件 4 堂。每堂教材有筆記 PDF、Slide PPTX 同 Slide PDF，可以免費下載。</p>
+      <div class="btn-row"><button class="btn amber" data-goto="downloads">睇 56 堂目錄</button></div>
+    </section>
+
+    <section class="card secondary">
+      <h3 style="margin-top:0">今日建議一課</h3>
+      <div id="todayBox"></div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">每日一小步</h3>
+      <div id="dailyBox"></div>
+      <div class="btn-row"><button class="btn" id="ttsBtn">🔊 粵語朗讀今日任務</button><button class="btn ghost" id="ttsStop">停止朗讀</button></div>
+      <p id="ttsNote" class="sub"></p>
+    </section>
+    <section class="card secondary">
+      <h3 style="margin-top:0">學習路線圖同徽章</h3>
+      <div id="roadmapBox"></div>
+      <label>證書姓名（自己填，可留空，唔會上傳）：<input id="certName" type="text" autocomplete="off" style="font-size:1.1em;padding:12px;border-radius:12px;width:100%;box-sizing:border-box"></label>
+      <div class="btn-row"><button class="btn amber" id="certBtn">列印結業證書</button></div>
+      <div id="certBox"></div>
+    </section>
+    <section class="card secondary">
+      <h3 style="margin-top:0">學員作品牆（籌備中）</h3>
+      <p>下面係示範作品，唔係真學員投稿。真投稿功能籌備中，要有審核先開放，保障大家私隱，唔會收真上載住。</p>
+      <div class="works">
+        <div class="work"><div class="art" aria-hidden="true">💌</div><p><strong>示範：Canva 心意卡</strong><br>學員用 Canva 做俾孫仔嘅生日卡（示範圖案，冇真人相）。</p></div>
+        <div class="work"><div class="art" aria-hidden="true">🎬</div><p><strong>示範：剪映短片</strong><br>用屋企相片剪成 30 秒短片，加大字幕俾家人睇。</p></div>
+        <div class="work"><div class="art" aria-hidden="true">🖼</div><p><strong>示範：AI 舊相修復</strong><br>舊相修復前要諗清楚私隱，唔好上載身份證等敏感相片。</p></div>
+      </div>
+      <p><strong>投稿指引（籌備中）：</strong>只交自己作品、唔好有其他人樣貌同個人資料、唔好交密碼截圖。正式開放時會公布方法同審核安排。</p>
+    </section>
+    <section class="card secondary">
+      <h3 style="margin-top:0">無障礙同離線</h3>
+      <div class="btn-row">
+        <button class="btn ghost" id="contrastBtn" aria-pressed="false">高對比模式</button>
+        <button class="btn ghost" id="motionBtn" aria-pressed="false">減少動畫</button>
+        <button class="btn ghost" id="installBtn">加到主畫面（離線睇）</button>
+      </div>
+      <p class="sub">無障礙檢查：大字、大按鈕、高對比、簡易模式、鍵盤焦點、減少動畫已提供；語音搜尋視乎裝置支援，下一批加入。真機試用後會再調整。</p>
+    </section>
+  </main>
+
+  <!-- COURSES -->
+  <main class="view" id="view-courses">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section" id="courseTitle">全部課程</h2>
+    <p class="sub" id="courseSub">撳一課開始，步驟會一步一步寫清楚。</p>
+    <div class="searchbox">
+      <input type="search" id="searchInput" placeholder="搜尋課程，例如：防騙、視像、智方便" aria-label="搜尋課程">
+    </div>
+    <div class="chips" id="catChips" role="group" aria-label="課程分類"></div>
+    <div class="lesson-list" id="lessonList"></div>
+    <div class="empty" id="searchEmpty" hidden>
+      <p style="font-size:1.15em;font-weight:900;margin:0">搵唔到呢課，唔緊要。</p>
+      <p>試吓用下面嘅字搜尋，或者撳「全部」睇晒所有課程。</p>
+      <div class="chips">
+        <button data-suggest="防騙">防騙</button>
+        <button data-suggest="視像">視像</button>
+        <button data-suggest="智方便">智方便</button>
+        <button data-suggest="WhatsApp">WhatsApp</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LESSON -->
+  <main class="view" id="view-lesson">
+    <button class="back-btn" id="lessonBack">← 返回課程列表</button>
+    <article class="card" id="lessonCard"></article>
+  </main>
+
+  <!-- ANTI-SCAM -->
+  <main class="view" id="view-scam">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <section class="scam-hero">
+      <h2>停一停，諗一諗</h2>
+      <p style="margin:0">收到可疑電話、短訊或者訊息，唔使即刻覆。先停低，答下面三條問題，再決定點做。</p>
+      <p style="margin:14px 0 0;font-weight:900">記住：永遠唔好俾驗證碼同密碼任何人，包括聲稱係銀行、政府或者家人嘅人。</p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:calc(var(--fs)*1.3)">三步檢查</h2>
+      <div class="q-group">
+        <h3>1. 邊個搵你？</h3>
+        <div class="opt-row" data-q="who">
+          <button data-v="stranger" aria-pressed="false">唔識嘅人／新號碼</button>
+          <button data-v="bank" aria-pressed="false">聲稱係銀行／政府</button>
+          <button data-v="family" aria-pressed="false">聲稱係家人</button>
+          <button data-v="known" aria-pressed="false">識嘅人，舊號碼</button>
+        </div>
+      </div>
+      <div class="q-group">
+        <h3>2. 要你做咩？</h3>
+        <div class="opt-row" data-q="what">
+          <button data-v="code" aria-pressed="false">俾驗證碼／密碼</button>
+          <button data-v="link" aria-pressed="false">撳連結／下載 App</button>
+          <button data-v="money" aria-pressed="false">轉錢／買嘢</button>
+          <button data-v="chat" aria-pressed="false">只係傾偈</button>
+        </div>
+      </div>
+      <div class="q-group">
+        <h3>3. 有冇催你即刻做？</h3>
+        <div class="opt-row" data-q="rush">
+          <button data-v="yes" aria-pressed="false">有，好急</button>
+          <button data-v="no" aria-pressed="false">冇，唔急</button>
+        </div>
+      </div>
+      <div class="btn-row"><button class="btn" id="scamCheckBtn">睇建議</button></div>
+      <div id="scamResult" aria-live="polite"></div>
+    </section>
+
+    <h2 class="section">常見騙局，點應對</h2>
+    <div class="three">
+      <section class="card">
+        <p class="big">假冒銀行短訊</p>
+        <p>短訊話你戶口有問題，叫你撳連結登入。</p>
+        <p><strong>應對：</strong>唔好撳連結。自己打去銀行卡背嘅官方電話核實，或者親身去分行問。</p>
+      </section>
+      <section class="card">
+        <p class="big">假冒家人求助</p>
+        <p>新號碼話「我係你個仔／女，電話壞咗，急需錢」。</p>
+        <p><strong>應對：</strong>唔好即刻轉錢。打返家人舊號碼，或者問一條只有屋企人知嘅問題核實。</p>
+      </section>
+      <section class="card">
+        <p class="big">投資騙局</p>
+        <p>網上識嘅人介紹「穩賺」投資，叫你下載 App 入錢。</p>
+        <p><strong>應對：</strong>冇投資係穩賺嘅。唔好入錢，同家人傾吓，或者去銀行問清楚先。</p>
+      </section>
+    </div>
+    <div class="btn-row">
+      <button class="btn amber" data-open-lesson="scam-1">學「防騙三招」一課</button>
+    </div>
+  </main>
+
+  <main class="view" id="view-supportpoints">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">搵附近「友智識」支援點</h2>
+    <p class="sub">數據來源：數字政策辦公室 DATA.GOV.HK 開放數據，快照日期 2026年12月23日，共40個支援點。定位只喺你部裝置計算，唔會上傳；手動揀區唔會被自動定位覆蓋。</p>
+    <div class="searchbox"><input type="search" id="spSearch" placeholder="打地區或機構，例如：沙田、灣仔" aria-label="搜尋支援點"></div>
+    <div class="btn-row"><button class="btn" id="spNear">📍 用我位置排最近（唔上傳）</button></div>
+    <div id="spList"></div>
+  </main>
+
+  <!-- COMMUNITY FREE COURSES -->
+  <main class="view" id="view-freecourses">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">社區免費課程資訊</h2>
+    <p class="sub">大學同政府「友智識」計劃嘅免費長者數碼課程。資料最後更新：2026年12月23日，以主辦機構官方公布為準；過咗截止日期會標示「已截止」，請留意下一輪。</p>
+    <div id="freeCourseList"></div>
+    <div class="callout tip"><strong>提防假冒：</strong>免費課程唔會收費保證入選。報名請用下面官方連結，唔好撳陌生人傳嚟嘅連結，唔好俾驗證碼任何人。</div>
+  </main>
+
+  <!-- SOFTWARE DOWNLOADS -->
+  <main class="view" id="view-downloads">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">資源庫下載</h2>
+    <div class="big-choice">
+      <button class="btn amber" data-lib="student">🎓 我是學員<br><small>筆記 PDF・Slide PDF</small></button>
+      <button class="btn teacher-only" data-lib="teacher">🧑‍🏫 我是導師／義工<br><small>導師手冊・陪學包・Slide PPTX</small></button>
+    </div>
+    <p class="sub" id="libNote">學員資源庫：揀軟件下載 4 堂教材。教材可免費俾社區教學使用，請勿改作商業出售（暫定授權）。全部公開免費，唔使登入。</p>
+    <p class="sub">14 個軟件，每個軟件 4 堂，合共 56 堂。每堂教材已備妥：筆記 PDF、Slide PPTX、Slide PDF。</p>
+    <div class="callout tip" style="margin-top:0"><strong>點樣下載？</strong>撳下面按鈕一次過下載全套 56 堂教材，或者喺每個軟件下面下載嗰個軟件嘅 4 堂。檔案係 zip 壓縮檔，下載後撳開就可以睇入面嘅筆記同 Slide。<div class="btn-row"><a class="btn amber" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v1.0/lok-ling-all-56-lessons.zip">📥 下載全套 56 堂教材（zip）</a></div></div>
+    <div class="dl-tools">
+      <div class="searchbox">
+        <input type="search" id="swSearch" placeholder="搜尋軟件或堂題，例如：Canva、微信、防騙" aria-label="搜尋軟件課程">
+      </div>
+    </div>
+    <div class="chips" id="swChips" role="group" aria-label="按批次篩選軟件"></div>
+    <div class="btn-row" style="margin-top:0">
+      <button class="btn ghost" id="swExpandAll">全部展開</button>
+      <button class="btn ghost" id="swCollapseAll">全部收起</button>
+    </div>
+    
+    <section class="card">
+      <h3 style="margin-top:0">參考網站（官方）</h3>
+      <p class="sub">撳連結將離開本站去官方網站。最後核實：2026年12月23日。</p>
+      <h4>學員參考</h4><div id="refStudent"></div>
+      <div class="teacher-only"><h4>導師參考</h4><div id="refTeacher"></div></div>
+    </section>
+<p class="dl-count" id="swCount" aria-live="polite"></p>
+    <div class="sw-list" id="swList"></div>
+    <div class="empty" id="swEmpty" hidden>
+      <p style="font-size:1.15em;font-weight:900;margin:0">搵唔到呢個軟件，唔緊要。</p>
+      <p>試吓打軟件名，例如 Canva、豆包、微信，或者撳下面睇返全部。</p>
+      <div class="btn-row" style="justify-content:center"><button class="btn" id="swClear">睇全部 14 個軟件</button></div>
+    </div>
+  </main>
+
+  <!-- MY LEARNING -->
+  <main class="view" id="view-mine">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">我的學習</h2>
+    <p class="sub">進度同收藏只存在你部機嘅瀏覽器，唔使登入，重新整理都保留。</p>
+    <section class="card">
+      <h3 style="margin-top:0">完成進度</h3>
+      <div class="progress-line" style="margin-top:0">
+        <strong id="mineProgressText"></strong>
+        <div class="bar" role="progressbar" aria-label="學習進度" aria-valuemin="0" aria-valuemax="100" id="mineBar"><i></i></div>
+      </div>
+      <h3>今日建議一課</h3>
+      <div id="mineToday"></div>
+    </section>
+    <h2 class="section">最近學過</h2>
+    <div class="lesson-list" id="recentList"></div>
+    <h2 class="section">我收藏嘅課程</h2>
+    <div class="lesson-list" id="favList"></div>
+  </main>
+
+  <!-- COMMUNITY -->
+  <main class="view" id="view-community">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">社區支援：有人陪你學</h2>
+    <p class="sub">除咗喺呢度自學，香港社區都有免費支援，俾長者面對面學同問。</p>
+    <div class="two" id="communityGrid">
+      <section class="card">
+        <p class="big" style="font-size:calc(var(--fs)*1.25);font-weight:900">「友智識」長者數碼共融計劃</p>
+        <p>政府推行嘅長者數碼共融計劃，幫助長者學習同使用數碼科技，融入數碼生活。</p>
+        <p>計劃詳情、活動同最新安排，以官方網站公布為準。</p>
+      </section>
+      <section class="card">
+        <p class="big" style="font-size:calc(var(--fs)*1.25);font-weight:900">「樂齡 IT 易學站」</p>
+        <p>為 60 歲或以上長者而設，喺社區支援點提供數碼培訓同技術支援，有問題可以當面問。</p>
+        <p>支援點位置同開放時間會不時更新，請去官方網站查最新資料，唔好靠舊傳單。</p>
+      </section>
+    </div>
+    <section class="card">
+      <h3 style="margin-top:0">去邊度查最新支援點？</h3>
+      <p>請到官方網站查閱最新支援點同活動資料：</p>
+      <p><a href="https://www.it2.gov.hk/tc/about_smart_silver/index.php" target="_blank" rel="noopener">友智識長者數碼共融計劃（官方網站）↗</a></p>
+      <p style="color:var(--muted)">去之前，帶埋你部手機，同埋寫低你想問嘅問題，咁就唔怕唔記得。</p>
+    </section>
+  </main>
+
+  <!-- FAMILY -->
+  <main class="view" id="view-family">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">家人／義工陪學區</h2>
+    <p class="sub">陪長者學科技，最緊要係耐性。以下貼士，幫你教得輕鬆，佢學得安心。</p>
+    <div class="three">
+      <section class="card"><p class="big">慢慢教，一次一樣</p><p>一次只教一件事，講完等佢試，唔好一次過講晒成個流程。</p></section>
+      <section class="card"><p class="big">俾長者自己撳</p><p>你講，佢撳。自己撳過，先會記得；你代撳，佢下次都係唔識。</p></section>
+      <section class="card"><p class="big">唔代入密碼</p><p>密碼同驗證碼，永遠由長者自己入。咁做係保護佢，亦係教佢防騙習慣。</p></section>
+    </div>
+    <section class="card">
+      <h3 style="margin-top:0">陪學小貼士</h3>
+      <ul style="margin:0;padding-left:1.4em;display:grid;gap:8px">
+        <li>揀長者精神好嘅時間學，每次 15 至 20 分鐘就夠，攰就停。</li>
+        <li>用佢熟悉嘅例子：例如用孫仔張相練習傳相，學得快好多。</li>
+        <li>讚多啲，唔好笑佢撳錯。撳錯唔會整壞部機，講清楚佢先敢試。</li>
+        <li>教完寫低步驟貼喺雪櫃，或者列印下面嘅大字步驟卡俾佢跟住做。</li>
+        <li>防騙要一齊練：收到可疑訊息，先打俾家人核實，成為習慣。</li>
+      </ul>
+      <h3>列印大字步驟卡</h3>
+      <p>揀一課，列印成大字步驟卡，貼喺屋企當眼處，長者可以自己跟住做。</p>
+      <div class="searchbox">
+        <select id="printSelect" aria-label="揀要列印嘅課程" style="flex:1 1 260px;min-height:60px;font:inherit;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--ink)"></select>
+        <button class="btn" id="printBtn">準備列印卡</button>
+      </div>
+      <div id="printPreview"></div>
+    </section>
+    <section class="card">
+      <h3 style="margin-top:0">家人陪學 QR：分享學習進度</h3>
+      <p>撳下面掣，喺你部機本地生成 QR 碼。QR 入面只有進度摘要（完成幾多課、百分比、日期），冇姓名、冇電話、冇密碼，唔會上傳去任何伺服器。家人用手機相機掃，就可以睇到摘要文字。</p>
+      <div class="btn-row"><button class="btn amber" id="qrBtn">生成進度 QR 碼</button></div>
+      <div class="qr-wrap" style="margin-top:18px"><canvas id="qrCanvas" width="264" height="264" aria-label="學習進度 QR 碼" hidden></canvas><p id="qrText" aria-live="polite"></p></div>
+    </section>
+    <section class="card">
+      <h3 style="margin-top:0">照顧者支援專線 182 183（24 小時）</h3>
+      <p>照顧長者覺得攰、壓力大，唔使一個人頂。社會福利署「照顧者支援專線 182 183」24 小時由專業社工接聽，免費，提供即時支援、輔導、暫託配對同轉介。聽力或言語障礙人士可用 WhatsApp「摯安 Zone」5322 2183。緊急情況請打 999。</p>
+      <div class="btn-row"><a class="btn" href="tel:182183">📞 打 182 183</a></div>
+      <p class="src">來源：社會福利署服務簡介（2025年11月）及 DATA.GOV.HK 數據集「照顧者支援專線 182 183」，核實日期 2026-12-23，以社署官方公布為準。</p>
+    </section>
+  </main>
+
+  <!-- GOV OPEN DATA -->
+  <main class="view" id="view-gov">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">生活資訊（政府開放數據）</h2>
+    <p class="sub">資料嚟自 DATA.GOV.HK 政府開放數據平台同官方機構。每項都標明來源、日期同即時定快照；去之前請再核實，唔好靠舊資料。</p>
+
+    <section class="card">
+      <h3 style="margin-top:0">🚇 港鐵下一班車（即時）</h3>
+      <label class="field">揀路線<select id="mtrLine"></select></label>
+      <label class="field">揀車站<select id="mtrSta"></select></label>
+      <div class="btn-row"><button class="btn" id="mtrBtn">查下一班車</button></div>
+      <div id="mtrResult" aria-live="polite"></div>
+      <p class="src">來源：港鐵實時列車服務資訊（DATA.GOV.HK），即時數據。查唔到時會顯示提示，請改用港鐵官方 App 或車站顯示屏。</p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">🚌 九巴／龍運巴士到站（即時）</h3>
+      <label class="field">巴士路線（例如 1、68X、968）<input id="kmbRoute" type="text" autocomplete="off" placeholder="打路線號碼"></label>
+      <div class="btn-row"><button class="btn" id="kmbBtn">查巴士到站</button></div>
+      <div id="kmbResult" aria-live="polite"></div>
+      <p class="src">來源：運輸署／九巴實時到站數據（DATA.GOV.HK），即時數據，只包九巴同龍運；城巴到站未接入，請用城巴官方 App。時間係預計，路面情況會影響。</p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">🏠 搵長者中心（快照）</h3>
+      <div class="searchbox"><input type="search" id="centreSearch" placeholder="打地區或中心名，例如：沙田、觀塘" aria-label="搜尋長者中心"></div>
+      <div id="centreList"></div>
+      <p class="src">來源：社會福利署長者地區中心（41間）同長者鄰舍中心（174間）名單，DATA.GOV.HK，快照日期 2026-12-23；官方數據集最後更新 2023-06-21，地址電話可能已改，去之前請打電話核實。</p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">🏃 康文署體育館同圖書館</h3>
+      <div class="searchbox"><input type="search" id="sportsSearch" placeholder="打地區或體育館名，例如：沙田、九龍城" aria-label="搜尋體育館"></div>
+      <div id="sportsList"></div>
+      <p><strong>公共圖書館：</strong>分館地址同開放時間以香港公共圖書館官方網站為準（各館休息日唔同）。</p>
+      <div class="btn-row"><a class="btn ghost" href="https://www.hkpl.gov.hk/tc/locations/opening-hours.html" target="_blank" rel="noopener">圖書館開放時間（官方網站）↗</a></div>
+      <p class="src">體育館來源：康樂及文化事務署體育館位置數據（DATA.GOV.HK），快照日期 2026-12-23；官方數據集最後更新 2021-07-02，開放時間同電話可能已改，請核實。圖書館連結核實日期 2026-12-23。</p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">📅 公眾假期（快照）</h3>
+      <div id="holidayList"></div>
+      <p class="src">來源：1823 香港公眾假期數據（DATA.GOV.HK），快照日期 2026-12-23，包 2026 至 2027 年。安排課堂時避開假期；最新公布以政府憲報為準。</p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">📞 照顧者支援專線 182 183</h3>
+      <p>24 小時專業社工接聽，免費。WhatsApp「摯安 Zone」5322 2183（聽力或言語障礙人士）。緊急打 999。</p>
+      <div class="btn-row"><a class="btn" href="tel:182183">📞 打 182 183</a></div>
+      <p class="src">來源：社會福利署（2025年11月服務簡介），核實日期 2026-12-23。</p>
+    </section>
+
+    <section class="card teacher-only">
+      <h3 style="margin-top:0">導師參考：各區長者人口（開班選址）</h3>
+      <div id="popList"></div>
+      <p class="src">來源：政府統計處表 110-06811（按區議會分區、性別及年齡劃分陸上非住院人口），2025 年數字，快照日期 2026-12-23。65 歲或以上人口（千人）同佔該區百分比，俾導師揀開班地區參考。</p>
+      <h3>城市儀表板（官方）</h3>
+      <p>政府「城市儀表板」整合天氣、交通、公共設施數據，備課示範大數據好有用。</p>
+      <div class="btn-row"><a class="btn ghost" href="https://data.gov.hk/tc/city-dashboard" target="_blank" rel="noopener">DATA.GOV.HK 城市儀表板 ↗</a></div>
+      <p class="src">連結核實日期 2026-12-23，將離開本站去官方網站。</p>
+    </section>
+  </main>
+
+  <!-- HELP: FAQ + FEEDBACK + JOIN -->
+  <main class="view" id="view-help">
+    <button class="back-btn" data-goto="home">← 返回首頁</button>
+    <h2 class="section">問答、回饋同報名</h2>
+    <p class="sub">呢度係大字常見問題搜尋，唔係真人，亦唔係 AI 客服。答唔到嘅問題，請去社區支援點當面問，或者打官方熱線。</p>
+
+    <section class="card">
+      <h3 style="margin-top:0">常見問題助手</h3>
+      <div class="searchbox"><input type="search" id="faqSearch" placeholder="打關鍵字，例如：密碼、免費、列印" aria-label="搜尋常見問題"></div>
+      <div id="faqList"></div>
+      <div class="callout tip"><strong>搵唔到答案？</strong>去「支援點」頁搵附近「友智識」支援點當面問；懷疑受騙打銀行卡背官方電話；緊急打 999；照顧者支援打 182 183。</div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">學員回饋（三題）</h3>
+      <p>答完只會存在你部機，唔會自動傳送俾我哋（未有後端接收）。你可以匯出檔案，交俾導師或者社區中心。</p>
+      <label class="field">1. 課程難唔難跟？<select id="fb1"><option value="">請揀</option><option>好容易跟</option><option>啱啱好</option><option>有啲難</option><option>太難</option></select></label>
+      <label class="field">2. 字體同按鈕夠唔夠大？<select id="fb2"><option value="">請揀</option><option>夠大，睇得舒服</option><option>可以再大啲</option><option>太大了</option></select></label>
+      <label class="field">3. 最想學多啲邊樣？<input id="fb3" type="text" autocomplete="off" placeholder="例如：影相、網購、防騙"></label>
+      <div class="btn-row"><button class="btn" id="fbSave">儲存回饋（只存本機）</button><button class="btn ghost" id="fbExport">匯出回饋檔案</button></div>
+      <p id="fbMsg" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-top:0">課程報名／機構合作（籌備中）</h3>
+      <p>報名同合作查詢系統籌備中，未有後端接收表格，填咗唔會傳送出去，亦唔代表報名成功。聯絡方式待定，公布後會更新呢頁。社區中心想合作開班，可以先用下面表格整理資料，匯出檔案留底。</p>
+      <label class="field">你係邊類？<select id="joinType"><option>學員報名</option><option>機構合作開班</option><option>做導師／義工</option></select></label>
+      <label class="field">稱呼（唔好填身份證號碼）<input id="joinName" type="text" autocomplete="off"></label>
+      <label class="field">地區<input id="joinDistrict" type="text" autocomplete="off" placeholder="例如：沙田"></label>
+      <label class="field">想學／想合作嘅內容<textarea id="joinMsg" rows="3"></textarea></label>
+      <div class="btn-row"><button class="btn ghost" id="joinExport">匯出查詢資料（檔案）</button></div>
+      <p id="joinMsgOut" aria-live="polite"></p>
+      <p class="src">唔好喺表格填密碼、驗證碼、身份證號碼或銀行資料。本站唔收集個人資料。</p>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>樂齡數碼學堂</strong>係教育網站，唔係政府網站。</p>
+    <p>本網站唔收集個人資料，唔要求登入；學習進度、收藏同顯示設定只存在你部機嘅瀏覽器。</p>
+    <p>智方便、醫健通、HA Go 等官方服務嘅最新安排，以官方 App 同官方網站公布為準。本站只講概念步驟，唔代辦帳戶，唔會要求你輸入密碼、驗證碼或身份證號碼。</p>
+  </footer>
+</div>
+
+<div class="print-card" id="printCard" aria-hidden="true"></div>
+
+<script>
+var CATS=[
+ {id:'phone',name:'手機基本功',desc:'放大字體、連 Wi-Fi、影相傳相，日常最常用嘅基本功。',icon:'<rect x="7" y="3" width="10" height="18" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/>'},
+ {id:'gov',name:'政府服務',desc:'智方便、醫健通、HA Go 係咩，點樣安心開始用。',icon:'<path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/>'},
+ {id:'scam',name:'防騙保安',desc:'唔撳不明連結、唔俾驗證碼、打官方電話核實。',icon:'<path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'},
+ {id:'family',name:'聯絡家人',desc:'WhatsApp 視像、語音訊息，同家人保持聯絡。',icon:'<path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/>'},
+ {id:'life',name:'生活便利',desc:'電子支付安全、睇天氣交通、出門搵路。',icon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>'},
+ {id:'ai',name:'AI 入門',desc:'AI 問答點用、答案點核實，唔俾個人資料。',icon:'<path d="M12 3v3M5 10a7 7 0 0 1 14 0v6a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>'}
+];
+function L(id,cat,title,level,mins,goal,steps,tip,faqQ,faqA,safety,kw){return{id:id,cat:cat,title:title,level:level,mins:mins,goal:goal,steps:steps,tip:tip,faqQ:faqQ,faqA:faqA,safety:safety||'',kw:kw||''}}
+var LESSONS=[
+L('phone-1','phone','放大手機字體，睇得舒服啲','入門',5,'學識將手機字體放大，睇訊息同新聞唔使眯埋眼。',
+ ['打開手機「設定」','撳「顯示」或者「螢幕」','撳「字體大小」','將滑桿向右推，字就會變大','返去主畫面，開一個 App 睇吓啱唔啱'],
+ '唔同牌子手機，名稱可能有少少唔同，搵「顯示」或者「字體」就啱。',
+ '放大咗之後，畫面顯示嘅嘢少咗，正常嗎？','正常。字大咗，一頁睇到嘅內容會少啲，要碌多幾下。揀一個睇得舒服、又唔太擠嘅大小就好。',
+ '','字體 大字 設定 睇唔清'),
+L('phone-2','phone','連接屋企 Wi-Fi','入門',6,'學識連接屋企 Wi-Fi，上網快啲，又唔使驚用爆手機數據。',
+ ['打開「設定」，撳「Wi-Fi」','等一陣，畫面會列出附近嘅網絡','撳你屋企網絡嘅名稱','輸入 Wi-Fi 密碼（通常寫喺路由器底或者安裝單上面）','見到名稱隔籬有「已連接」，即係成功'],
+ '密碼要分大細楷，慢慢入。入錯唔緊要，刪咗再入過就得。',
+ '點知自己連咗 Wi-Fi 未？','睇手機頂部，見到扇形 Wi-Fi 圖示，即係已經連接。',
+ '喺街唔好亂連唔識嘅免費 Wi-Fi，尤其唔好喺嗰啲網絡上面登入銀行。屋企 Wi-Fi 密碼唔好俾陌生人。','wifi 上網 網絡 密碼'),
+L('phone-3','phone','影相，同傳相俾家人','入門',8,'學識影相，再用 WhatsApp 傳俾家人分享。',
+ ['打開「相機」App','對準想影嘅嘢，撳中間白色圓掣影相','打開 WhatsApp，撳入家人嘅對話','撳「+」或者迴紋針圖示，揀「相片」','揀啱相片，撳「傳送」'],
+ '影相之前抹一抹鏡頭，相會清楚好多。',
+ '傳相會唔會好用數據？','喺屋企連住 Wi-Fi 傳，就唔使用手機數據。傳好多相之前，最好等返到屋企先傳。',
+ '傳相之前諗一諗：相入面有冇身份證、銀行卡、屋企地址？有就唔好傳。','相機 影相 傳相 相片'),
+L('gov-1','gov','智方便係咩？點樣開始','入門',8,'明白智方便係政府嘅數碼身份平台，用嚟登入唔同政府服務，唔使記好多密碼。',
+ ['先明白概念：智方便好似一條「電子鎖匙」，證明你係你本人','喺手機官方應用程式商店，下載官方「智方便」App','跟 App 入面嘅指示登記，需要時可以去登記站搵職員幫手','登記完成後，登入政府服務時揀「智方便」就得','唔肯定點做，就去社區支援點或者登記站當面問'],
+ '唔使急住一次登記晒。先了解，搵家人或者社區支援點職員陪你慢慢做。',
+ '冇智方便，係咪用唔到政府服務？','唔係。好多服務仍然可以親身去辦事處辦理。智方便只係俾你多一個方便嘅選擇。',
+ '只用官方 App，唔好撳短訊或者訊息入面嘅連結下載。登記時唔好將密碼同驗證碼俾任何人，包括聲稱幫你登記嘅人。','智方便 政府 登入 身份'),
+L('gov-2','gov','醫健通：睇自己嘅健康紀錄概念','入門',7,'明白醫健通係電子健康紀錄平台，可以睇預約同健康資料嘅概念。',
+ ['先明白概念：醫健通將你喺唔同醫療機構嘅紀錄，集中俾你自己睇','喺官方應用程式商店下載官方「醫健通」App','跟指示登記同登入，唔識可以去診所或者社區支援點問','登入後可以睇預約、藥物紀錄等資料（以 App 實際顯示為準）','睇唔明嘅紀錄，覆診時問醫生，唔好自己估'],
+ '第一次用，搵家人陪你一齊睇，慢慢熟習畫面。',
+ '屋企人可唔可以幫我睇醫健通？','可以喺你同意下，透過官方功能授權家人照顧者。點授權要跟官方指示，唔好直接俾密碼家人登入。',
+ '健康資料好私人。唔好將登入密碼俾任何人，唔好喺公共 Wi-Fi 登入，睇完記得登出。','醫健通 健康 預約 醫院'),
+L('gov-3','gov','HA Go：睇覆診同排隊概念','進階',7,'明白 HA Go 係醫管局嘅 App，可以睇覆診預約同輪候資訊嘅概念。',
+ ['先明白概念：HA Go 幫你睇公立醫院同診所嘅預約','喺官方應用程式商店下載官方「HA Go」App','跟指示登記，綁定你嘅預約紀錄','覆診前打開 App，睇日期、時間同地點','到診所後，按 App 或者現場指示登記同等叫號'],
+ '覆診前一晚開 App 確認一次時間地點，唔怕去錯。',
+ '用唔到 HA Go，點算？','完全冇問題。帶住預約紙去診所，照樣可以睇醫生。App 只係方便工具，唔係必須。',
+ '只下載官方 App。有人打電話叫你喺 HA Go 入面俾錢或者俾驗證碼，係騙局，唔好信。','HA Go 醫管局 覆診 排隊 預約'),
+L('scam-1','scam','防騙三招：唔撳、唔俾、要核實','入門',6,'記住三招：唔撳不明連結、唔俾驗證碼、打官方電話核實。',
+ ['第一招「唔撳」：唔識來源嘅連結，唔好撳','第二招「唔俾」：驗證碼同密碼，任何人問都唔俾','第三招「核實」：打去銀行卡背嘅官方電話，或者打俾家人舊號碼','唔肯定就停低，先同家人傾吓','記住：真嘅銀行同政府，唔會催你即刻轉錢'],
+ '將三招寫低貼喺電話隔籬，收到可疑訊息時望一望。',
+ '對方講得出我個名，係咪就係真？','唔係。騙徒可能由其他途徑知道你個名。講得出名，唔代表係真，仍然要核實。',
+ '永遠唔好俾驗證碼同密碼任何人。俾咗驗證碼，等於俾咗鎖匙人哋入你戶口。','防騙 騙局 驗證碼 連結 核實'),
+L('scam-2','scam','假冒銀行短訊，點分辨','入門',7,'學識分辨假冒銀行短訊，唔會俾連結呃到。',
+ ['留意短訊有冇催你：「即刻處理」「戶口將被凍結」係常見催促字眼','留意連結網址，怪怪哋、唔係銀行正式名稱，就唔好撳','唔好撳短訊連結，自己打開銀行官方 App 睇','或者打去銀行卡背嘅官方電話問','確認冇事之後，刪咗條短訊'],
+ '銀行真係有事，會叫你親身去分行或者打官方電話，唔會叫你撳連結入密碼。',
+ '我已經撳咗連結，點算？','即刻停，唔好入任何資料。打去銀行卡背官方電話講俾職員知，佢哋會教你點做。',
+ '唔好喺短訊連結入面入銀行登入名、密碼或者驗證碼。','銀行 短訊 假冒 連結 防騙'),
+L('scam-3','scam','假冒家人求助，點核實','入門',7,'收到「家人」新號碼求助時，學識先核實，先至幫手。',
+ ['停一停，唔好因為擔心就即刻轉錢','打返家人原本嘅舊號碼問清楚','或者問一條只有屋企人先知嘅問題','打唔通就聯絡其他家人一齊確認','確認真係家人，先至幫手；唔肯定就唔好轉錢'],
+ '同家人約定一個「暗號」，真係有急事時講暗號，大家安心。',
+ '對方把聲好似我個仔，係咪真？','而家騙徒可以用科技模仿聲音。把聲似，都要打返舊號碼核實。',
+ '唔好因為「唔好話俾其他人知」就收埋。真家人唔會阻止你向其他家人核實。','家人 求助 假冒 轉錢 防騙'),
+L('family-1','family','WhatsApp 視像通話，見到家人個樣','入門',6,'學識用 WhatsApp 打視像電話，同家人面對面傾偈。',
+ ['打開 WhatsApp，撳入家人嘅對話','撳右上角嘅攝錄機圖示','等對方接聽，就會見到對方個樣','將手機拎遠少少，成塊面入鏡','傾完撳紅色電話掣收線'],
+ '坐喺光線好嘅地方，唔好背光，對方會睇得清楚啲。',
+ '對方聽唔到我講嘢，點算？','檢查手機有冇靜音，音量有冇開大。都唔得就收線再打過，通常就得。',
+ '唔識嘅人打視像電話嚟，唔好接。接咗覺得唔對路，即刻收線。','whatsapp 視像 通話 家人 視頻'),
+L('family-2','family','WhatsApp 傳語音訊息，唔使打字','入門',5,'學識錄語音訊息，打字慢都冇問題。',
+ ['打開 WhatsApp，撳入家人嘅對話','撳住右下角嘅咪高峰圖示唔放','對住手機講嘢，講完放手就會傳送','傳錯咗，可以長按訊息，揀「刪除」','想聽家人嘅語音，撳訊息上面嘅播放掣'],
+ '講之前諗一諗，一句一句慢慢講，對方聽得清楚。',
+ '錄到一半想取消，點算？','撳住咪高峰嗰陣向左掃，就可以取消，唔會傳出去。',
+ '語音訊息入面唔好講密碼、驗證碼或者銀行資料。','whatsapp 語音 訊息 錄音'),
+L('family-3','family','儲存家人聯絡人，搵人快啲','入門',6,'學識將家人電話存入聯絡人，打電話唔使記號碼。',
+ ['打開「聯絡人」或者「電話」App','撳「+」新增聯絡人','輸入家人個名，同電話號碼','撳「儲存」','之後打電話，撳個名就得'],
+ '喺家人個名前加個「★」，重要聯絡人會排喺前面，容易搵。',
+ '存錯號碼點改？','撳入嗰個聯絡人，撳「編輯」，改返啱再儲存就得。',
+ '陌生人叫你存佢號碼做「銀行」或者「家人」，唔好照做，呢個係騙局手法。','聯絡人 電話 家人 緊急'),
+L('life-1','life','八達通同電子支付，安全使用','入門',8,'明白電子支付方便之餘，點樣保護自己嘅錢。',
+ ['先明白概念：八達通同電子支付，都係用手機或者卡入面嘅錢付款','付款前睇清楚金額，先至拍卡或者確認','唔好將付款密碼或者驗證碼俾任何人','定期睇交易紀錄，唔識嘅交易即刻問銀行或者家人','唔見咗卡或者手機，即刻打官方電話報失'],
+ '唔肯定嘅付款，寧願停低問清楚，唔好俾人催住俾錢。',
+ '有人話俾錢我，叫我掃佢個碼，安全嗎？','要小心。掃碼可能係叫你付款。唔識嘅人俾嘅碼，唔好掃。',
+ '任何人叫你「俾驗證碼我幫你退款」，都係騙局。退款唔需要你俾驗證碼。','八達通 電子支付 付款 安全 錢'),
+L('life-2','life','睇天氣同交通，出門有準備','入門',6,'學識出門前睇天氣同交通，唔怕落雨同塞車。',
+ ['打開手機嘅「天氣」App，或者官方天氣網站','睇今日氣溫，同會唔會落雨','落雨就帶遮，凍就著多件衫','搭車前睇交通消息，有冇改道或者延誤','預鬆少少時間，唔使趕'],
+ '將天氣 App 放喺主畫面當眼處，每朝望一望成為習慣。',
+ '天氣預報準唔準？','預報係參考，唔係保證。帶定遮同外套，有備無患。',
+ '唔好下載唔識來源嘅「免費天氣 App」，可能有廣告甚至騙局。用手機本身嘅天氣功能就夠。','天氣 交通 巴士 出門'),
+L('life-3','life','用地圖搵路，唔怕盪失路','進階',8,'學識用地圖 App 睇自己喺邊，同點去目的地嘅概念。',
+ ['打開手機本身嘅「地圖」App','藍色圓點就係你而家嘅位置','喺搜尋欄輸入想去嘅地方名','揀步行或者交通工具，睇建議路線','跟住指示慢慢行，唔肯定就停低問人'],
+ '出發前喺屋企先睇一次路線，心入面有個譜。',
+ '地圖顯示嘅位置唔準，點算？','去到空曠地方等一陣，定位會準啲。都唔得就問附近店舖或者途人。',
+ '唔好一邊行一邊望住手機，留意路面同車輛。去到邊都唔好隨便分享即時位置俾唔識嘅人。','地圖 搵路 位置 導航'),
+L('ai-1','ai','AI 問答係咩？點問得清楚','入門',8,'明白 AI 係電腦程式，可以答問題同幫手寫嘢，問得清楚先答得好。',
+ ['先明白概念：AI 好似一個睇過好多書嘅助手，但唔係真人','用完整句子問，例如「請用簡單中文解釋咩係 Wi-Fi」','一次問一件事，唔好一次問好多樣','答得太深，可以叫佢「講簡單啲，好似同長者講咁」','唔啱心水就再問過，冇問題'],
+ '問嘅時候講明你想要咩：簡單啲、短啲、列點講，AI 會跟住做。',
+ 'AI 講嘢係咪一定啱？','唔一定。AI 有時會講錯嘢，重要事情要再核實，下一課會教你點核實。',
+ '唔好將身份證號碼、密碼、驗證碼、銀行資料俾 AI。AI 唔需要呢啲資料。','ai 人工智能 問答 助手'),
+L('ai-2','ai','AI 答案點核實，唔好照單全收','進階',8,'學識核實 AI 答案，尤其係健康、錢同政府服務嘅資訊。',
+ ['重要答案，先停一停，唔好即刻照做','去官方網站或者官方 App 對一對','健康問題，問醫生或者藥劑師，唔好靠 AI 診斷','錢嘅問題，打銀行卡背官方電話核實','兩個來源講法唔同，就信官方嗰個'],
+ 'AI 適合幫你理解概念，唔適合代替醫生、銀行或者政府嘅正式答覆。',
+ 'AI 講得好肯定，係咪就係真？','唔係。AI 講錯嘅時候都可以好肯定。所以重要嘢一定要核實。',
+ 'AI 叫你撳連結、俾驗證碼或者轉錢，一律唔好做，嗰啲唔係正常 AI 功能。','ai 核實 答案 真假'),
+L('ai-3','ai','用 AI 練習寫訊息，唔俾個人資料','進階',7,'學識用 AI 幫手寫賀年訊息、請假訊息等日常文字。',
+ ['諗清楚想寫俾邊個、想講咩','同 AI 講：「幫我寫一段新年祝福俾孫仔，簡單溫暖」','睇吓啱唔啱，唔啱就叫佢改短啲或者改語氣','複製啱用嘅部分，貼去 WhatsApp 再傳送','傳之前自己讀一次，確認冇寫錯名'],
+ '俾 AI 多啲背景，寫出嚟會貼切啲，例如對方鍾意咩。',
+ '用 AI 寫嘢，算唔算冇誠意？','唔算。AI 只係幫你組織文字，心意係你嘅。你可以加返自己嘅說話。',
+ '寫訊息俾 AI 參考時，唔好貼上身份證、地址、電話等個人資料。','ai 寫訊息 祝福 文字')
+];
+
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var settings=load('leling-settings',{simple:false,font:'standard',dark:false});
+var done=load('leling-done',[]);
+var favs=load('leling-favs',[]);
+var recent=load('leling-recent',[]);
+var currentCat='all', currentLesson=null, searchTerm='';
+var scamAns={};
+
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function catName(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].name;return id}
+function lessonById(id){for(var i=0;i<LESSONS.length;i++)if(LESSONS[i].id===id)return LESSONS[i];return null}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+
+function applySettings(){
+  document.body.classList.toggle('simple',!!settings.simple);
+  document.body.classList.toggle('dark',!!settings.dark);
+  document.body.classList.toggle('font-large',settings.font==='large');
+  document.body.classList.toggle('font-xl',settings.font==='xl');
+  $('#simpleBtn').setAttribute('aria-pressed',settings.simple?'true':'false');
+  $('#simpleBtn').textContent=settings.simple?'離開簡易模式':'簡易模式';
+  $('#darkBtn').setAttribute('aria-pressed',settings.dark?'true':'false');
+  $$('[data-font]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-font')===settings.font?'true':'false')});
+  save('leling-settings',settings);
+}
+$('#simpleBtn').addEventListener('click',function(){settings.simple=!settings.simple;applySettings()});
+$('#darkBtn').addEventListener('click',function(){settings.dark=!settings.dark;applySettings()});
+$$('[data-font]').forEach(function(b){b.addEventListener('click',function(){settings.font=b.getAttribute('data-font');applySettings()})});
+
+function show(view){
+  $$('.view').forEach(function(v){v.classList.toggle('active',v.id==='view-'+view)});
+  $$('nav.main button').forEach(function(b){
+    if(b.getAttribute('data-nav')===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  window.scrollTo(0,0);
+  if(view==='mine')renderMine();
+  if(view==='downloads')renderDownloads();
+  if(view==='home')renderHome();
+}
+$$('nav.main button').forEach(function(b){b.addEventListener('click',function(){
+  var v=b.getAttribute('data-nav');
+  if(v==='courses'){currentCat='all';searchTerm='';$('#searchInput').value='';renderCourses()}
+  show(v);
+})});
+document.addEventListener('click',function(e){
+  var g=e.target.closest('[data-goto]'); if(g){var v=g.getAttribute('data-goto'); if(v==='courses'){currentCat='all';renderCourses()} show(v); return}
+  var o=e.target.closest('[data-open-lesson]'); if(o){openLesson(o.getAttribute('data-open-lesson')); return}
+  var c=e.target.closest('[data-cat]'); if(c){currentCat=c.getAttribute('data-cat');searchTerm='';$('#searchInput').value='';renderCourses();show('courses'); return}
+  var s=e.target.closest('[data-suggest]'); if(s){searchTerm=s.getAttribute('data-suggest');$('#searchInput').value=searchTerm;renderCourses(); return}
+});
+
+function progressPct(){return Math.round(done.length/LESSONS.length*100)}
+function todayLesson(){
+  var pool=LESSONS.filter(function(l){return done.indexOf(l.id)<0});
+  if(!pool.length)return null;
+  var easy=pool.filter(function(l){return l.level==='入門'});
+  return (easy.length?easy:pool)[0];
+}
+function lessonRow(l){
+  var isDone=done.indexOf(l.id)>=0, isFav=favs.indexOf(l.id)>=0;
+  return '<button class="lesson-row'+(isDone?' done':'')+'" data-open-lesson="'+l.id+'">'
+    +'<span class="num" aria-hidden="true">'+(isDone?'✓':'▶')+'</span>'
+    +'<span><h3>'+esc(l.title)+(isFav?' ⭐':'')+'</h3><p>'+catName(l.cat)+' · '+l.level+' · 約 '+l.mins+' 分鐘'+(isDone?' · 已完成':'')+'</p></span>'
+    +'<span class="arrow" aria-hidden="true">›</span></button>';
+}
+function renderHome(){
+  var pct=progressPct();
+  $('#homeProgressText').textContent='你完成咗 '+done.length+' / '+LESSONS.length+' 課（'+pct+'%）';
+  var bar=$('#homeBar'); bar.setAttribute('aria-valuenow',pct); bar.querySelector('i').style.width=pct+'%';
+  $('#catGrid').innerHTML=CATS.map(function(c){
+    var ls=LESSONS.filter(function(l){return l.cat===c.id});
+    var mins=ls.reduce(function(a,l){return a+l.mins},0);
+    var dn=ls.filter(function(l){return done.indexOf(l.id)>=0}).length;
+    return '<button class="cat-card" data-cat="'+c.id+'"><span class="cat-icon"><svg viewBox="0 0 24 24" aria-hidden="true">'+c.icon+'</svg></span>'
+      +'<h3>'+c.name+'</h3><p>'+c.desc+'</p>'
+      +'<span class="meta"><span class="pill">'+ls.length+' 課</span><span class="pill teal">約 '+mins+' 分鐘</span>'+(dn?'<span class="pill teal">完成 '+dn+'/'+ls.length+'</span>':'')+'</span>'
+      +'<span class="go" style="display:block">撳入去學 →</span></button>';
+  }).join('');
+  var t=todayLesson();
+  $('#todayBox').innerHTML=t?lessonRow(t):'<p style="margin:0">🎉 你已經完成晒全部 '+LESSONS.length+' 課，好叻！可以隨時返嚟重溫。</p>';
+}
+
+function renderCourses(){
+  $('#catChips').innerHTML='<button data-chip="all" aria-pressed="'+(currentCat==='all')+'">全部</button>'
+    +CATS.map(function(c){return '<button data-chip="'+c.id+'" aria-pressed="'+(currentCat===c.id)+'">'+c.name+'</button>'}).join('');
+  $$('#catChips button').forEach(function(b){b.addEventListener('click',function(){currentCat=b.getAttribute('data-chip');renderCourses()})});
+  var term=searchTerm.trim().toLowerCase();
+  var terms=expandSynonyms(term);
+  var list=LESSONS.filter(function(l){
+    if(currentCat!=='all'&&l.cat!==currentCat)return false;
+    if(!term)return true;
+    var hay=(l.title+' '+l.kw+' '+catName(l.cat)).toLowerCase();
+    return terms.some(function(t){return hay.indexOf(t)>=0});
+  });
+  $('#courseTitle').textContent=term?'搜尋結果':(currentCat==='all'?'全部課程':catName(currentCat));
+  $('#courseSub').textContent=list.length?('共 '+list.length+' 課，撳一課開始。'):'';
+  $('#lessonList').innerHTML=list.map(lessonRow).join('');
+  $('#searchEmpty').hidden=list.length>0;
+}
+$('#searchInput').addEventListener('input',function(e){searchTerm=e.target.value;renderCourses()});
+
+function openLesson(id){
+  var l=lessonById(id); if(!l)return;
+  currentLesson=l;
+  recent=[id].concat(recent.filter(function(x){return x!==id})).slice(0,6); save('leling-recent',recent);
+  var isDone=done.indexOf(id)>=0, isFav=favs.indexOf(id)>=0;
+  $('#lessonCard').innerHTML=
+    '<span class="meta"><span class="pill">'+catName(l.cat)+'</span><span class="pill teal">'+l.level+'</span><span class="pill teal">約 '+l.mins+' 分鐘</span></span>'
+    +'<h2 style="margin-top:14px">'+esc(l.title)+'</h2>'
+    +'<div class="goal"><strong>學習目標：</strong>'+esc(l.goal)+'</div>'
+    +'<h3>一步一步跟住做</h3><ol class="steps">'
+    +l.steps.map(function(s){return '<li><span>'+esc(s)+'</span></li>'}).join('')+'</ol>'
+    +'<div class="callout tip"><strong>💡 小貼士</strong>'+esc(l.tip)+'</div>'
+    +'<h3>常見問題</h3><div class="faq"><p><strong>問：</strong>'+esc(l.faqQ)+'</p><p><strong>答：</strong>'+esc(l.faqA)+'</p></div>'
+    +(l.safety?'<div class="callout safe"><strong>🛡 安全提醒</strong>'+esc(l.safety)+'</div>':'')
+    +'<div class="btn-row">'
+    +'<button class="btn" id="doneBtn" aria-pressed="'+isDone+'">'+(isDone?'✓ 已完成（撳多次取消）':'完成呢一課')+'</button>'
+    +'<button class="btn ghost" id="favBtn" aria-pressed="'+isFav+'">'+(isFav?'⭐ 已收藏':'☆ 收藏呢一課')+'</button>'
+    +'<button class="btn ghost" id="lessonPrintBtn">列印大字步驟卡</button>'
+    +'</div><div id="lessonPrintPreview"></div>';
+  $('#doneBtn').addEventListener('click',function(){
+    if(done.indexOf(id)>=0)done=done.filter(function(x){return x!==id});else done.push(id);
+    save('leling-done',done); openLesson(id);
+  });
+  $('#favBtn').addEventListener('click',function(){
+    if(favs.indexOf(id)>=0)favs=favs.filter(function(x){return x!==id});else favs.push(id);
+    save('leling-favs',favs); openLesson(id);
+  });
+  $('#lessonPrintBtn').addEventListener('click',function(){preparePrint(l,$('#lessonPrintPreview'))});
+  show('lesson');
+}
+$('#lessonBack').addEventListener('click',function(){renderCourses();show('courses')});
+
+function preparePrint(l,previewEl){
+  $('#printCard').innerHTML='<h1>'+esc(l.title)+'</h1><p>樂齡數碼學堂 · 大字步驟卡</p><ol>'
+    +l.steps.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ol>'
+    +(l.safety?'<p><strong>安全提醒：</strong>'+esc(l.safety)+'</p>':'')
+    +'<p>記住：唔好俾驗證碼同密碼任何人。</p>';
+  previewEl.innerHTML='<div class="callout ok"><strong>列印卡已準備好：「'+esc(l.title)+'」</strong>'
+    +'請用瀏覽器嘅列印功能（選單入面嘅「列印」，或者鍵盤 Ctrl+P／⌘P），列印出嚟嘅會係大字簡潔版，得步驟同安全提醒。</div>';
+  previewEl.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function renderMine(){
+  var pct=progressPct();
+  $('#mineProgressText').textContent='完成咗 '+done.length+' / '+LESSONS.length+' 課（'+pct+'%）';
+  var bar=$('#mineBar'); bar.setAttribute('aria-valuenow',pct); bar.querySelector('i').style.width=pct+'%';
+  var t=todayLesson();
+  $('#mineToday').innerHTML=t?lessonRow(t):'<p style="margin:0">🎉 全部課程完成晒，好叻！</p>';
+  var rec=recent.map(lessonById).filter(Boolean);
+  $('#recentList').innerHTML=rec.length?rec.map(lessonRow).join(''):'<div class="empty"><p style="margin:0">未學過任何課。去首頁揀一課開始啦。</p></div>';
+  var fv=favs.map(lessonById).filter(Boolean);
+  $('#favList').innerHTML=fv.length?fv.map(lessonRow).join(''):'<div class="empty"><p style="margin:0">未有收藏。喺課程入面撳「收藏呢一課」，就會出現喺呢度。</p></div>';
+}
+
+
+/* software downloads catalogue: 14 software x 4 lessons */
+var SOFTWARE=[
+{id:'canva',batch:1,name:'Canva',use:'做心意卡、海報、相片拼貼',lessons:[
+ ['認識 Canva 與第一張心意卡','講得出 Canva 係咩，免費版夠做心意卡'],
+ ['相片拼貼與節日賀卡','識上載相片放入拼貼範本'],
+ ['海報與活動宣傳','海報三樣資料：做咩、幾時、邊度'],
+ ['簡報／相簿與分享下載','新增頁面排電子相簿']]},
+{id:'doubao',batch:1,name:'豆包',use:'AI 助手問答、寫作、語音',lessons:[
+ ['認識 AI 助手與安全使用','AI 幫到咩、唔可以代替咩'],
+ ['問答與生活幫手','問清楚具體生活問題'],
+ ['寫作幫手','提示詞講明對象、場合、語氣'],
+ ['語音對話與圖片功能','用語音同 AI 傾偈']]},
+{id:'capcut',batch:1,name:'剪映 CapCut',use:'手機剪短片',lessons:[
+ ['認識剪映與第一條短片','官方渠道下載打開'],
+ ['加字幕與配音樂','加文字標題調大小'],
+ ['轉場、貼紙與節奏','片段間加簡單轉場'],
+ ['匯出分享與版權私隱','匯出儲存到相簿']]},
+{id:'meitu',batch:1,name:'美圖秀秀',use:'修相、拼圖、加字',lessons:[
+ ['修相基本：光暗、裁剪、旋轉','調光暗對比'],
+ ['美顏與濾鏡適度使用','輕手美顏保留真實樣貌'],
+ ['拼圖與加字做賀卡','揀相拼圖排版整齊'],
+ ['相片整理、備份與分享安全','分類整理相片']]},
+{id:'ganghuatong',batch:2,name:'港話通',use:'香港本地 AI、廣東話輸入',lessons:[
+ ['認識港話通與廣東話輸入','同一般 AI 分別'],
+ ['生活問答與核實答案','廣東話問生活問題'],
+ ['寫訊息、賀詞與簡單文件','講明對象、場合、語氣'],
+ ['私隱、防騙與辨別 AI 錯誤','邊啲資料永遠唔輸入 AI']]},
+{id:'deepseek',batch:2,name:'DeepSeek',use:'AI 問答與寫作',lessons:[
+ ['認識 DeepSeek 與安全使用','日常幫到咩'],
+ ['生活問答與核實資料','問清楚生活問題'],
+ ['寫作幫手與提示詞','寫簡單訊息賀卡'],
+ ['辨別 AI 錯誤與求助專業','唔盲目相信答案']]},
+{id:'wechat',batch:2,name:'微信',use:'聯絡、視像通話',lessons:[
+ ['認識微信：加朋友、傳訊息同相片','聯絡親友唔使一次學晒'],
+ ['語音訊息與視像通話','傳送收聽語音訊息'],
+ ['群組、朋友圈與私隱設定','加入離開群組'],
+ ['支付安全與防騙','唔綁銀行卡一樣聯絡家人']]},
+{id:'google-photos',batch:2,name:'Google 相簿',use:'備份、搜尋、分享',lessons:[
+ ['認識 Google 相簿與備份概念','同手機相簿分別'],
+ ['搜尋相片與相簿整理','用日期搜尋'],
+ ['分享相片相簿與私隱','分享俾指定家人'],
+ ['儲存空間位置與刪除還原','查看儲存空間用量']]},
+{id:'scamshield',batch:2,name:'防騙視伏 App',use:'查可疑電話、網址、帳戶',lessons:[
+ ['認識與下載官方 App','警方官方防騙工具'],
+ ['查可疑電話號碼','先收線唔回撥'],
+ ['查可疑網址、電郵與收款帳戶','唔撳可疑連結'],
+ ['舉報與求助','用 App 舉報可疑資料']]},
+{id:'youtube',batch:3,name:'YouTube',use:'睇片、搜尋、訂閱',lessons:[
+ ['認識 YouTube 同搜尋睇片','唔登入都睇到片'],
+ ['訂閱、播放清單同通知管理','訂閱取消訂閱'],
+ ['分辨廣告與騙局，保護私隱','分辨廣告同騙局'],
+ ['自己上載影片入門','揀私人或不公開']]},
+{id:'gov-apps',batch:3,name:'智方便與醫健通',use:'政府服務實戰',lessons:[
+ ['認識智方便與登記概念','政府一站式平台'],
+ ['用智方便登入政府服務概念','登入基本流程'],
+ ['醫健通睇預約與健康紀錄概念','電子健康紀錄系統'],
+ ['安全守則與求助：提防假冒短訊','假冒短訊手法']]},
+{id:'payment',batch:3,name:'八達通與 AlipayHK',use:'查餘額、增值、防盜用',lessons:[
+ ['認識八達通 App 與 AlipayHK','各自主要用途'],
+ ['查餘額與交易紀錄','搵到餘額顯示'],
+ ['增值方法與限額概念','常見增值途徑概念'],
+ ['防盜用、防騙與遺失處理','保護帳戶基本方法']]},
+{id:'jimeng',batch:3,name:'即夢 AI',use:'AI 繪圖',lessons:[
+ ['認識 AI 繪圖與寫提示詞','AI 繪圖點運作'],
+ ['生成賀卡、風景圖與揀圖','生成配合用途圖片'],
+ ['改圖與風格、分辨 AI 假圖','改提示詞調風格'],
+ ['版權與肖像：安心分享','咩圖唔應該生成']]},
+{id:'zoom',batch:3,name:'Zoom 視像會議',use:'入會、靜音、鏡頭',lessons:[
+ ['認識 Zoom 與加入會議','幾時會用到'],
+ ['靜音、鏡頭、音量與改名','開關靜音'],
+ ['分享畫面與聊天室禮儀','分享畫面俾大家睇'],
+ ['防陌生會議連結騙局','分辨可疑連結']]}
+];
+var BATCH_NAMES={1:'第一批',2:'第二批',3:'第三批'};
+var swBatch='all', swTerm='', swOpen={canva:true};
+function swMatches(sw){
+  if(swBatch!=='all'&&sw.batch!==swBatch)return false;
+  var t=swTerm.trim().toLowerCase(); if(!t)return true;
+  var hay=(sw.name+' '+sw.use+' '+sw.lessons.map(function(l){return l[0]+' '+l[1]}).join(' ')).toLowerCase();
+  return hay.indexOf(t)>=0;
+}
+function renderDownloads(){
+  $('#swChips').innerHTML='<button data-swchip="all" aria-pressed="'+(swBatch==='all')+'">全部 14 個</button>'
+    +[1,2,3].map(function(b){
+      var n=SOFTWARE.filter(function(x){return x.batch===b}).length;
+      return '<button data-swchip="'+b+'" aria-pressed="'+(swBatch===b)+'">'+BATCH_NAMES[b]+'（'+n+' 個）</button>';
+    }).join('');
+  $$('#swChips button').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-swchip'); swBatch=(v==='all')?'all':parseInt(v,10); renderDownloads();
+  })});
+  var list=SOFTWARE.filter(swMatches);
+  $('#swCount').textContent='而家顯示 '+list.length+' / 14 個軟件 · '+(list.length*4)+' 堂（全部 56 堂）';
+  $('#swList').innerHTML=list.map(function(sw){
+    var open=!!swOpen[sw.id];
+    return '<section class="sw-card">'
+      +'<button class="sw-head" data-sw-toggle="'+sw.id+'" aria-expanded="'+open+'" aria-controls="sw-panel-'+sw.id+'">'
+      +'<span class="sw-main"><h3>'+esc(sw.name)+'</h3><p>'+esc(sw.use)+'</p>'
+      +'<span class="meta"><span class="pill">'+BATCH_NAMES[sw.batch]+'</span><span class="pill teal">4 堂</span><span class="pill">教材已備妥</span></span></span>'
+      +'<span class="sw-chev" aria-hidden="true">'+(open?'−':'+')+'</span></button>'
+      +'<div class="sw-panel" id="sw-panel-'+sw.id+'"'+(open?'':' hidden')+'>'
+      +sw.lessons.map(function(l,i){
+        return '<div class="sw-lesson"><span class="num" aria-hidden="true">'+(i+1)+'</span>'
+          +'<div class="sw-lesson-main"><h4>第 '+(i+1)+' 堂：'+esc(l[0])+'</h4>'
+          +'<p><strong>第一學習目標：</strong>'+esc(l[1])+'</p>'
+          +'<div class="ready-line"><span class="pill teal">教材已備妥</span><span class="pill">筆記 PDF</span><span class="pill">Slide PPTX</span><span class="pill">Slide PDF</span></div>'
+          +'</div></div>';
+      }).join('')
+      +'<div class="btn-row"><a class="btn" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v1.0/lok-ling-'+sw.id+'-4-lessons.zip">📥 下載「'+esc(sw.name)+'」4 堂教材（zip）</a></div>'
+      +'</div></section>';
+  }).join('');
+  $('#swEmpty').hidden=list.length>0;
+  $$('[data-sw-toggle]').forEach(function(b){b.addEventListener('click',function(){
+    var id=b.getAttribute('data-sw-toggle'); swOpen[id]=!swOpen[id]; renderDownloads();
+  })});
+}
+$('#swSearch').addEventListener('input',function(e){
+  swTerm=e.target.value;
+  if(swTerm.trim()){ SOFTWARE.filter(swMatches).forEach(function(sw){swOpen[sw.id]=true}); }
+  renderDownloads();
+});
+$('#swExpandAll').addEventListener('click',function(){
+  SOFTWARE.filter(swMatches).forEach(function(sw){swOpen[sw.id]=true}); renderDownloads();
+});
+$('#swCollapseAll').addEventListener('click',function(){swOpen={};renderDownloads()});
+$('#swClear').addEventListener('click',function(){
+  swTerm=''; swBatch='all'; $('#swSearch').value=''; renderDownloads();
+});
+
+
+/* community free courses (sync with courses.json) */
+var COMMUNITY_COURSES=[
+ {org:'香港中文大學賽馬會老年學研究所',name:'大數據基礎應用（長者進階數碼培訓計劃）',target:'60歲或以上、具基本數碼知識、自備智能手機',format:'Zoom網上課堂（粵語，共3堂）',dates:'2027年1月15、22、29日下午3時至5時',deadline:'2026-12-23T17:00:00+08:00',url:'https://www.ioa.cuhk.edu.hk/images/cuict/index.html',verified:'2026-12-23'},
+ {org:'香港理工大學樂齡與家庭研究中心',name:'智齡新程：暢遊資訊及通訊科技終身學習課程（第三期）',target:'60歲或以上、具基本數碼知識、自備智能手機',format:'實體（多區）及網上課程',dates:'2026年12月至2027年2月',deadline:'2026-11-17T23:59:00+08:00',url:'https://www.polyu.edu.hk/apss/iaa/hk/research/projects/dei/2026-2028-dpo-new/',verified:'2026-12-23'},
+ {org:'數字政策辦公室「友智識」',name:'樂齡IT易學站＋社區支援點數碼培訓',target:'60歲或以上長者',format:'網上自學＋全港社區支援點',dates:'長期提供，時間以官方網站為準',deadline:null,url:'https://www.it2.gov.hk/tc/about_smart_silver/index.php',verified:'2026-12-23'},
+ {org:'香港中文大學賽馬會老年學研究所',name:'長者進階數碼培訓計劃（15個免費課程，兩年期）',target:'60歲或以上、具基礎數碼知識',format:'網上／實體，視乎課程',dates:'分批推出，留意下一輪報名',deadline:null,url:'https://www.ioa.cuhk.edu.hk/images/cuict/index.html',verified:'2026-12-23'},
+ {org:'香港理工大學樂齡與家庭研究中心',name:'智齡新程計劃（2026-2028，分7期，15款課程）',target:'60歲或以上、具基本數碼知識',format:'實體（12間長者中心）及網上',dates:'分期推出，留意下期報名',deadline:null,url:'https://www.polyu.edu.hk/apss/iaa/hk/research/projects/dei/2026-2028-dpo-new/',verified:'2026-12-23'}
+];
+function renderFreeCourses(){
+  var now=new Date();
+  var list=COMMUNITY_COURSES.slice().sort(function(a,b){
+    if(!a.deadline&&!b.deadline)return 0; if(!a.deadline)return 1; if(!b.deadline)return -1;
+    return new Date(a.deadline)-new Date(b.deadline);
+  });
+  $('#freeCourseList').innerHTML=list.map(function(c){
+    var closed=c.deadline&&new Date(c.deadline)<now;
+    var dl=c.deadline?('報名截止：'+c.deadline.slice(0,10)+' '+(closed?'（已截止，留意下一輪）':'')):'報名：長期／分批，留意官方公布';
+    return '<section class="card"><h3 style="margin-top:0">'+esc(c.name)+'</h3>'
+      +'<p><strong>主辦：</strong>'+esc(c.org)+'<br><strong>對象：</strong>'+esc(c.target)+'<br><strong>形式：</strong>'+esc(c.format)+'<br><strong>日期：</strong>'+esc(c.dates)+'<br><strong>'+dl+'</strong><br>資料核實：'+esc(c.verified)+'</p>'
+      +'<div class="btn-row"><a class="btn'+(closed?' ghost':'')+'" href="'+c.url+'" target="_blank" rel="noopener">'+(closed?'睇官方課程頁（已截止）':'去官方頁面報名／查詢')+'</a></div></section>';
+  }).join('');
+}
+renderFreeCourses();
+
+
+/* batch1 elements: daily, roadmap, tts, accessibility, pwa, libraries, references */
+var DAILY=[['檢查手機電量同叉電線','收到「銀行」短訊叫你撳連結入密碼，應該點？答：唔撳，打去銀行卡背官方電話核實。'],
+['用 WhatsApp 傳一張相俾家人','陌生人話你中獎要先俾手續費，係咩？答：騙局，唔好俾錢。'],
+['放大手機字體到睇得舒服','有人自稱職員問驗證碼，俾唔俾？答：永遠唔俾任何人。'],
+['影一張相並喺相簿搵返出嚟','AI假聲扮家人急要錢，先做咩？答：收線，打返家人原本號碼核實。'],
+['查一次天氣先出門','投資保證高回報零風險，可信嗎？答：唔可信，係常見騙局。'],
+['清理手機桌面，留低常用App','可疑連結點查？答：用防騙視伏器查網址/電話。'],
+['同家人視像通話五分鐘','手機遺失第一步？答：借電話打俾自己、通知銀行同電訊商。']];
+function renderDaily(){
+  var d=new Date(); var idx=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000)%DAILY.length;
+  var t=DAILY[idx];
+  $('#dailyBox').innerHTML='<p><strong>今日小任務：</strong>'+esc(t[0])+'</p><p><strong>防騙一題：</strong>'+esc(t[1])+'</p>';
+  $('#roadmapBox').innerHTML='<p>入門（手機基本功、防騙）→ 進階（政府服務、生活便利）→ 創作（Canva、剪映、AI）。你已完成 '+done.length+' / '+LESSONS.length+' 課（'+progressPct()+'%）。徽章：'+(done.length>=18?'🏆 結業徽章':done.length>=9?'🥈 進階徽章':done.length>=3?'🥉 入門徽章':'完成3課攞入門徽章')+'</p>';
+}
+renderDaily();
+$('#ttsBtn').addEventListener('click',function(){
+  if(!('speechSynthesis' in window)){$('#ttsNote').textContent='呢部裝置唔支援語音朗讀。';return}
+  var vs=speechSynthesis.getVoices(); var v=vs.find(function(x){return /yue|zh[-_]HK/i.test(x.lang)})||vs.find(function(x){return /^zh/i.test(x.lang)});
+  if(!v)$('#ttsNote').textContent='裝置未有粵語聲，會用預設聲朗讀，可能唔係廣東話。';
+  var u=new SpeechSynthesisUtterance($('#dailyBox').textContent); u.lang=v?v.lang:'zh-HK'; if(v)u.voice=v; u.rate=0.85;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+});
+$('#ttsStop').addEventListener('click',function(){if('speechSynthesis' in window)speechSynthesis.cancel()});
+$('#certBtn').addEventListener('click',function(){
+  var n=$('#certName').value.trim()||'學員';
+  $('#certBox').innerHTML='<div class="card" style="text-align:center"><h3>樂齡數碼學堂結業證書</h3><p style="font-size:1.4em"><strong>'+esc(n)+'</strong></p><p>完成 '+done.length+' / '+LESSONS.length+' 課（'+progressPct()+'%）</p><p>慢慢學，唔使驚。日期：'+new Date().toLocaleDateString('zh-HK')+'</p></div>';
+  window.print();
+});
+var a11y=load('leling-a11y',{contrast:false,motion:false});
+function applyA11y(){document.body.classList.toggle('contrast',a11y.contrast);document.body.classList.toggle('reduce-motion',a11y.motion);
+ $('#contrastBtn').setAttribute('aria-pressed',a11y.contrast);$('#motionBtn').setAttribute('aria-pressed',a11y.motion);save('leling-a11y',a11y)}
+$('#contrastBtn').addEventListener('click',function(){a11y.contrast=!a11y.contrast;applyA11y()});
+$('#motionBtn').addEventListener('click',function(){a11y.motion=!a11y.motion;applyA11y()});
+applyA11y();
+var deferredInstall=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e});
+$('#installBtn').addEventListener('click',function(){
+  if(deferredInstall){deferredInstall.prompt()}else{alert('請用瀏覽器選單「加入主畫面」。離線版會快取課程頁面。')}
+});
+if('serviceWorker' in navigator && location.protocol.indexOf('http')===0){navigator.serviceWorker.register('sw.js').catch(function(){})}
+var currentLib='student';
+document.addEventListener('click',function(e){var b=e.target.closest('[data-lib]');if(!b)return;currentLib=b.getAttribute('data-lib');
+ $('#libNote').textContent=currentLib==='student'?'學員資源庫：筆記 PDF、Slide PDF，大字大按鈕。教材可免費俾社區教學使用，請勿改作商業出售（暫定授權）。':'導師資源庫：導師手冊、義工陪學包、Slide PPTX（可編輯）、評估表同證書模板喺手冊入面。教材可免費俾社區教學使用，請勿改作商業出售（暫定授權）。';
+ renderDownloads();});
+var REF_STUDENT=[
+ ['友智識樂齡IT易學站','數字政策辦公室','長者網上學數碼科技','https://www.it2.gov.hk/tc/about_smart_silver/index.php'],
+ ['智方便','數字政策辦公室','一站式登入政府服務','https://www.iamsmart.gov.hk/sc/'],
+ ['醫健通','醫務衞生局','電子健康紀錄','https://www.ehealth.gov.hk/sc/'],
+ ['守網者／防騙視伏器','香港警務處','查可疑電話、網址、帳戶','https://cyberdefender.hk']];
+var REF_TEACHER=[
+ ['中大賽馬會老年學研究所','香港中文大學','長者進階數碼培訓課程','https://www.ioa.cuhk.edu.hk/images/cuict/index.html'],
+ ['理大樂齡與家庭研究中心','香港理工大學','智齡新程免費課程','https://www.polyu.edu.hk/apss/iaa/hk/research/projects/dei/2026-2028-dpo-new/'],
+ ['友智識數碼共融','數字政策辦公室','社區支援點同培訓計劃','https://www.it2.gov.hk/tc/about_smart_silver/index.php'],
+ ['守網者防騙教材','香港警務處','防騙教學參考','https://cyberdefender.hk']];
+function refHtml(list){return list.map(function(r){return '<p><a class="btn ghost" href="'+r[3]+'" target="_blank" rel="noopener">'+esc(r[0])+'（官方網站）</a><br><small>'+esc(r[1])+'｜'+esc(r[2])+'｜核實：2026-12-23</small></p>'}).join('')}
+$('#refStudent').innerHTML=refHtml(REF_STUDENT);
+$('#refTeacher').innerHTML=refHtml(REF_TEACHER);
+
+
+/* open data batch1: weather + smart silver support points */
+fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc').then(function(r){return r.json()}).then(function(d){
+  var t=(d.temperature&&d.temperature.data&&d.temperature.data[0])?d.temperature.data[0].value+'°C':'';
+  var warn=(d.warningMessage&&d.warningMessage.length)?' ⚠ '+d.warningMessage.join(' '):'';
+  $('#weatherBox').textContent='🌤 香港天文台天氣：'+t+warn+'（即時數據，更新時間以天文台為準）';
+}).catch(function(){$('#weatherBox').textContent='🌤 天氣暫時載入唔到，請稍後再試，或去香港天文台網站睇。'});
+var SUPPORT_POINTS=[{"org": "香港島各界社會服務基金會", "area": "東區及灣仔", "tel": "8402 2831", "addr": "灣仔區議員辦事處 灣仔勵德邨邨榮樓第六座地下12號商鋪", "lat": 22.27773, "lng": 114.19459, "hours": "星期一︰\n中午12:00至下午6:00\n\n星期二至五︰\n下午2:00至6:00\n\n星期六︰\n上午10:00至中午12:00"}, {"org": "香港島各界社會服務基金會", "area": "東區及灣仔", "tel": "8402 2853", "addr": "灣仔社團活動中心 灣仔駱克道308號金冠大廈1樓", "lat": 22.27865, "lng": 114.17775, "hours": "星期一︰\n中午12:00至下午6:00\n\n星期二至五︰\n下午2:00至6:00\n\n星期六︰\n上午10:00至中午12:00"}, {"org": "香港島各界社會服務基金會", "area": "東區及灣仔", "tel": "8402 1562", "addr": "文康服務中心 柴灣柴灣道345號金源商場1字樓1號舖", "lat": 22.26444, "lng": 114.24031, "hours": "星期一︰\n中午12:00至下午6:00\n\n星期二至五︰\n下午2:00至6:00\n\n星期六︰\n上午10:00至中午12:00"}, {"org": "香港島各界社會服務基金會", "area": "東區及灣仔", "tel": "8402 0973", "addr": "愛秩序灣居民協會 筲箕灣愛東邨愛善樓地下G02室", "lat": 22.28084, "lng": 114.22672, "hours": "星期一︰\n中午12:00至下午6:00\n\n星期二至五︰\n下午2:00至6:00\n\n星期六︰\n上午10:00至中午12:00"}, {"org": "香港島各界社會服務基金會", "area": "東區及灣仔", "tel": "8402 2375", "addr": "北角居民協會 北角英皇道250號北角城中心15樓1502B室", "lat": 22.28867, "lng": 114.19434, "hours": "星期一︰\n中午12:00至下午6:00\n\n星期二至五︰\n下午2:00至6:00\n\n星期六︰\n上午10:00至中午12:00"}, {"org": "坊眾社會服務中心", "area": "中西區、南區及離島", "tel": "2547 3318", "addr": "西營盤德輔道西273號均益大廈第三期地下26號舖", "lat": 22.28817, "lng": 114.14021, "hours": "星期一至五︰\n上午9:00至11:00\n上午11:15至下午1:15\n\n星期六︰\n下午3:00至5:00\n\n星期日︰\n上午9:00至11:00"}, {"org": "坊眾社會服務中心", "area": "中西區、南區及離島", "tel": "2545 3733", "addr": "中環荷李活道57-59號利來商業大廈二樓", "lat": 22.28302, "lng": 114.1529, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:30至4:30\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "坊眾社會服務中心", "area": "中西區、南區及離島", "tel": "2552 0192", "addr": "香港仔香港仔大道223號利群商業大廈8樓805-6室", "lat": 22.2485, "lng": 114.15281, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "坊眾社會服務中心", "area": "中西區、南區及離島", "tel": "2537 3336", "addr": "鴨脷洲利東商場4樓平台317E舖", "lat": 22.24105, "lng": 114.15583, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "坊眾社會服務中心", "area": "中西區、南區及離島", "tel": "2109 3280", "addr": "東涌馬灣新村56號地下", "lat": 22.28013, "lng": 113.94128, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "坊眾社會服務中心", "area": "中西區、南區及離島", "tel": "2983 0790", "addr": "坪洲永安街69號A", "lat": 22.28551, "lng": 114.03844, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至4:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "香港耆康老人福利會", "area": "觀塘", "tel": "2344 5123", "addr": "耆康會飛躍天地 觀塘鴻圖道21號訊科中心9樓A室", "lat": 22.31331, "lng": 114.21965, "hours": "星期一至六︰\n上午9:00至下午5:30"}, {"org": "香港耆康老人福利會", "area": "觀塘", "tel": "2116 1553", "addr": "耆康會何生長者鄰舍中心 九龍觀塘啟業邨啟盛樓地下1-3, 12-13室", "lat": 22.32975, "lng": 114.20897, "hours": "星期一至六︰\n上午8:30至下午5:00"}, {"org": "九龍社團聯會", "area": "黃大仙", "tel": "5612 7866", "addr": "鑽石山啟鑽苑啟鑽商場(二期)地庫B09號舖", "lat": 22.33987, "lng": 114.19971, "hours": "星期一至五︰\n上午10:30至下午12:30\n下午3:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "九龍社團聯會", "area": "黃大仙", "tel": "2759 0942", "addr": "彩雲邨居民促進會 黃大仙彩雲(二)邨明麗樓地下123室", "lat": 22.33394, "lng": 114.21683, "hours": "星期一至五︰\n上午10:30至下午12:30\n下午3:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "香港聖公會福利協會", "area": "九龍城", "tel": "2333 1854", "addr": "香港聖公會樂民郭鳳軒綜合服務中心 土瓜灣高山道111號樂民新村H座地下", "lat": 22.31524, "lng": 114.18641, "hours": "星期一至五︰\n上午9:00至11:00\n下午3:30至5:30\n\n星期六、日︰\n上午9:00至11:00"}, {"org": "香港聖公會福利協會", "area": "九龍城", "tel": "2333 1854", "addr": "香港聖公會樂民郭鳳軒綜合服務中心 - 附屬中心 樂．聚 土瓜灣農圃道18號地下", "lat": 22.3208, "lng": 114.18721, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:30至4:30\n\n星期六、日︰\n上午11:30至下午1:30"}, {"org": "九龍樂善堂", "area": "深水埗及油尖旺", "tel": "2946 2500", "addr": "深水埗社區客廳 深水埗福華街188號1樓", "lat": 22.33285, "lng": 114.16095, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至6:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "九龍樂善堂", "area": "深水埗及油尖旺", "tel": "2518 7608", "addr": "樂善堂董清波幼稚園 深水埗白田邨朗田樓1樓", "lat": 22.33734, "lng": 114.16702, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午2:00至6:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "九龍樂善堂", "area": "深水埗及油尖旺", "tel": "5787 4806", "addr": "大角咀深旺道5號利奧坊．壹隅1樓1103號舖", "lat": 22.32065, "lng": 114.16013, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午2:00至6:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "九龍樂善堂", "area": "深水埗及油尖旺", "tel": "2177 3605", "addr": "樂善堂楊小玲言語治療中心 旺角太子道西189號 香港布廠商會教育中心", "lat": 22.32431, "lng": 114.1722, "hours": "星期一至六︰\n上午10:00至中午12:00\n下午2:00至6:00"}, {"org": "新界青聯發展基金會", "area": "荃灣及葵青", "tel": "2652 9123/6312 7592", "addr": "新界青聯發展基金會善德基金會青少年綜合服務中心 青衣長安邨安海樓地下101-108A室", "lat": 22.36161, "lng": 114.10041, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午3:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "新界青聯發展基金會", "area": "荃灣及葵青", "tel": "6312 7696", "addr": "荃灣葵青區婦女會梨木樹綜合服務中心 荃灣梨木樹邨柏樹樓地下4號", "lat": 22.37867, "lng": 114.13467, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午3:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "新界青聯發展基金會", "area": "荃灣及葵青", "tel": "2492 9914/6313 1019", "addr": "荃灣葵青區婦女會 荃灣沙咀道362號全發商業大廈9樓902室", "lat": 22.36821, "lng": 114.11898, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午3:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "新界青聯發展基金會", "area": "荃灣及葵青", "tel": "6315 9659/2421 5744", "addr": "葵涌居民協會 葵涌大隴街119號昌盛樓2樓C室", "lat": 22.36617, "lng": 114.13848, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午3:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "普通話文化協會", "area": "沙田", "tel": "9391 6101", "addr": "普通話文化協會 大圍顯田村地下92號B舖", "lat": 22.36275, "lng": 114.17238, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "普通話文化協會", "area": "沙田", "tel": "9391 6102", "addr": "沙田區議員辦事處 沙田秦石邨石晶樓地下OT1室", "lat": 22.37301, "lng": 114.18639, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "普通話文化協會", "area": "沙田", "tel": "9391 6103", "addr": "沙田區議員辦事處 沙田瀝源邨福海樓地下11 號", "lat": 22.38528, "lng": 114.19167, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "普通話文化協會", "area": "沙田", "tel": "9391 6104", "addr": "沙田區議員辦事處 馬鞍山利安邨利榮樓地下A翼", "lat": 22.4276, "lng": 114.24139, "hours": "星期一至五︰\n上午11:00至下午1:00\n下午2:00至4:00\n\n星期六、日︰\n上午11:00至下午1:00"}, {"org": "普通話文化協會", "area": "沙田", "tel": "9391 6105", "addr": "沙田火炭駿洋邨駿時樓地下01室", "lat": 22.39936, "lng": 114.18829, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午1:00至3:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "西貢區社區中心", "area": "西貢及大埔", "tel": "2792 1762/6364 7515", "addr": "西貢區社區中心 西貢美源街8號", "lat": 22.3843, "lng": 114.27375, "hours": "星期一至五︰\n上午9:00至中午12:00\n下午2:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "西貢區社區中心", "area": "西貢及大埔", "tel": "2701 8986/6364 7085", "addr": "西貢將軍澳婦女會（翠林康怡綜合服務中心） 將軍澳翠林邨欣林樓103-106號地下", "lat": 22.3233, "lng": 114.24838, "hours": "星期一至五︰\n上午9:00至中午12:00\n下午2:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "西貢區社區中心", "area": "西貢及大埔", "tel": "2656 6680/6364 3957", "addr": "浸信會欣悅社會服務處 欣悅家長綜合服務中心暨兒童學習及發展中心 大埔富亨邨亨昌樓地下", "lat": 22.45709, "lng": 114.17104, "hours": "星期一至五︰\n上午9:00至中午12:00\n下午2:00至5:00\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "西貢區社區中心", "area": "西貢及大埔", "tel": "2656 1414/6364 3957", "addr": "浸信會欣悅社會服務處 大埔浸信會社會服務中心 大埔懷義街14-18號地下", "lat": 22.44751, "lng": 114.16553, "hours": "星期一至五︰\n上午9:00至中午12:00\n下午2:00至5:00\n\n星期六︰\n上午11:00至下午1:00\n\n星期日︰\n上午10:00至中午12:00"}, {"org": "新界社團聯會社會服務基金", "area": "北區", "tel": "8494 1150", "addr": "粉嶺華明邨頌明樓地下1室", "lat": 22.4826872, "lng": 114.1405644, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午2:30至5:30\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "新界社團聯會社會服務基金", "area": "北區", "tel": "8494 1350", "addr": "上水新樂街14號地舖", "lat": 22.50339, "lng": 114.1276, "hours": "星期一至五︰\n上午10:00至中午12:00\n下午2:30至5:30\n\n星期六、日︰\n上午10:00至中午12:00"}, {"org": "新家園協會 — 新界西服務處", "area": "元朗", "tel": "2815 5009", "addr": "新家園協會賽馬會天水圍服務中心 天水圍天耀1邨耀盛樓地下01號舖", "lat": 22.45217, "lng": 114.0026, "hours": "星期一至日︰\n上午10:00至中午12:00\n下午2:00至4:00"}, {"org": "新家園協會 — 新界西服務處", "area": "元朗", "tel": "9034 2657", "addr": "新家園協會數碼「耆易」空間 天水圍天晴邨晴喜樓地下G12號室", "lat": 22.46388, "lng": 114.00513, "hours": "星期一至日︰\n上午10:00至中午12:00\n下午2:00至4:00"}, {"org": "香港中華基督教青年會彩暉多元文化中心", "area": "屯門", "tel": "2525 1102", "addr": "香港中華基督教青年會彩暉多元文化中心 屯門青山公路新墟段250號彩暉花園地下1B舖及1樓", "lat": 22.40758, "lng": 113.97925, "hours": "星期一至五︰\n上午10:00至下午2:00\n\n星期六、日︰\n上午10:00至下午1:00"}, {"org": "香港中華基督教青年會彩暉多元文化中心", "area": "屯門", "tel": "9706 4756", "addr": "屯門置樂青海圍18號置樂花園84舖", "lat": 22.387198, "lng": 113.979755, "hours": "星期一至五︰\n下午3:00至7:00\n\n星期六︰\n下午2:00至4:00\n\n星期日︰\n下午2:30至4:30"}];
+function renderSupport(list){
+  $('#spList').innerHTML=list.map(function(p){return '<section class="card"><h3 style="margin-top:0">'+esc(p.area)+'</h3><p><strong>'+esc(p.org)+'</strong><br>'+esc(p.addr)+'<br>電話：'+esc(p.tel)+'<br>服務時間：'+esc(p.hours||'以機構公布為準')+(p.dist!=null?'<br>距離約 '+p.dist.toFixed(1)+' 公里':'')+'</p></section>'}).join('')||'<p>搵唔到，試下打地區名，例如「沙田」。</p>';
+}
+renderSupport(SUPPORT_POINTS);
+$('#spSearch').addEventListener('input',function(e){var t=e.target.value.trim();
+  renderSupport(SUPPORT_POINTS.filter(function(p){return !t||(p.area+p.org+p.addr).indexOf(t)>=0}))});
+$('#spNear').addEventListener('click',function(){
+  if(!navigator.geolocation){alert('呢部裝置唔支援定位，請手動打地區搜尋。');return}
+  navigator.geolocation.getCurrentPosition(function(pos){
+    var la=pos.coords.latitude,lo=pos.coords.longitude;
+    var list=SUPPORT_POINTS.map(function(p){var d=Math.hypot(p.lat-la,p.lng-lo)*111;return Object.assign({},p,{dist:d})}).sort(function(a,b){return a.dist-b.dist});
+    renderSupport(list);
+  },function(){alert('定位唔成功，唔緊要，請手動打地區搜尋。')});
+});
+
+/* anti-scam checker */
+$$('.opt-row').forEach(function(row){
+  row.addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    row.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});
+    b.setAttribute('aria-pressed','true');
+    scamAns[row.getAttribute('data-q')]=b.getAttribute('data-v');
+  });
+});
+$('#scamCheckBtn').addEventListener('click',function(){
+  var box=$('#scamResult');
+  if(!scamAns.who||!scamAns.what||!scamAns.rush){
+    box.innerHTML='<div class="callout tip"><strong>未答晒</strong>請答晒三條問題，再撳「睇建議」。</div>';return;
+  }
+  var risky=scamAns.what==='code'||scamAns.what==='link'||scamAns.what==='money';
+  var suspicious=scamAns.who!=='known'||scamAns.rush==='yes';
+  if(risky){
+    box.innerHTML='<div class="callout safe"><strong>⚠️ 好大機會係騙局，停低先！</strong>'
+      +'唔好俾驗證碼、唔好撳連結、唔好轉錢。收線或者唔覆訊息，然後自己打去銀行卡背嘅官方電話核實，或者打俾家人舊號碼問清楚。'
+      +'<div class="btn-row"><button class="btn amber" data-open-lesson="scam-1">學「防騙三招」</button></div></div>';
+  }else if(suspicious){
+    box.innerHTML='<div class="callout tip"><strong>要小心，先核實</strong>'
+      +'對方身份或者催促嘅態度有可疑。唔好即刻答應任何嘢，先打返官方電話或者家人舊號碼核實，先至再傾。</div>';
+  }else{
+    box.innerHTML='<div class="callout ok"><strong>暫時睇落正常，但保持警覺</strong>'
+      +'如果之後對方開始要求俾錢、俾驗證碼或者撳連結，就要即刻停低核實。</div>';
+  }
+});
+
+/* print select */
+$('#printSelect').innerHTML=LESSONS.map(function(l){return '<option value="'+l.id+'">'+catName(l.cat)+'｜'+esc(l.title)+'</option>'}).join('');
+$('#printBtn').addEventListener('click',function(){preparePrint(lessonById($('#printSelect').value),$('#printPreview'))});
+
+
+/* ===== batch2: i18n, synonyms, QR, FAQ/feedback/join, gov open data ===== */
+var SYNONYMS={'呃人':['防騙'],'騙人':['防騙'],'詐騙':['防騙'],'呃錢':['防騙'],'假銀行':['銀行','防騙'],'影相':['相機','影相'],'影張相':['相機'],'視像電話':['視像'],'視頻':['視像'],'睇醫生':['醫健通','覆診'],'覆診':['覆診','醫健通'],'俾錢':['支付','八達通'],'畀錢':['支付','八達通'],'上網':['wifi','上網'],'字太細':['字體'],'睇唔清':['字體'],'人工智能':['ai'],'問ai':['ai'],'傳相':['傳相','相片'],'盪失路':['地圖','搵路'],'迷路':['地圖'],'天氣':['天氣'],'巴士':['交通'],'打電話俾屋企人':['視像','聯絡人']};
+function expandSynonyms(term){
+  if(!term)return[];
+  var out=[term];
+  Object.keys(SYNONYMS).forEach(function(k){if(term.indexOf(k)>=0||k.indexOf(term)>=0)out=out.concat(SYNONYMS[k])});
+  return out;
+}
+var I18N={
+ tc:{brandSub:'年長資訊科技教育網站 · 慢慢學，唔使驚',navHome:'首頁',navCourses:'全部課程',navDownloads:'軟件下載',navScam:'防騙專區',navMine:'我的學習',navCommunity:'社區支援',navFree:'免費課程',navSupport:'支援點',navFamily:'家人陪學',navGov:'生活資訊',navHelp:'問答回饋',heroCalm:'唔使一次學晒，一日學一樣就夠。',heroDesc:'呢度用大字、慢步驟，陪你學手機、政府服務、防騙同聯絡家人。學唔識唔緊要，可以重複睇，冇人催你。',homePick:'你想學邊樣？撳一個入去',homePickSub:'六個大分類，每類 3 課，每課大約 5 至 10 分鐘。',note:''},
+ sc:{brandSub:'年长资讯科技教育网站 · 慢慢学，不用怕',navHome:'首页',navCourses:'全部课程',navDownloads:'软件下载',navScam:'防骗专区',navMine:'我的学习',navCommunity:'社区支援',navFree:'免费课程',navSupport:'支援点',navFamily:'家人陪学',navGov:'生活资讯',navHelp:'问答回馈',heroCalm:'不用一次学完，一天学一样就够。',heroDesc:'这里用大字、慢步骤，陪你学手机、政府服务、防骗和联络家人。学不会不要紧，可以重复看，没人催你。',homePick:'你想学哪样？按一个进去',homePickSub:'六个大分类，每类 3 课，每课大约 5 至 10 分钟。',note:'说明：界面已切换简体，课程内容以繁体中文为主，专有名词（如智方便、医健通）保留原名。'},
+ en:{brandSub:'IT education for older adults · Learn slowly, no fear',navHome:'Home',navCourses:'All lessons',navDownloads:'Downloads',navScam:'Anti-scam',navMine:'My learning',navCommunity:'Community',navFree:'Free courses',navSupport:'Support points',navFamily:'Family',navGov:'Daily info',navHelp:'Q&A / Feedback',heroCalm:'One thing a day is enough.',heroDesc:'Large text and slow steps to learn phones, government services, anti-scam skills and staying in touch with family. Repeat any lesson, nobody will rush you.',homePick:'What would you like to learn?',homePickSub:'Six categories, 3 lessons each, about 5 to 10 minutes per lesson.',note:'Note: the interface is in English; lesson content is mainly in Traditional Chinese. Official names such as iAM Smart （智方便） and eHealth （醫健通） are kept as-is.'}
+};
+var lang=load('leling-lang','tc');
+function applyLang(){
+  var d=I18N[lang]||I18N.tc;
+  $$('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(d[k])el.textContent=d[k]});
+  $$('[data-lang]').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-lang')===lang?'true':'false')});
+  var n=$('#langNote'); if(n){n.hidden=!d.note;n.textContent=d.note||''}
+  document.documentElement.lang=lang==='en'?'en':(lang==='sc'?'zh-Hans':'zh-Hant-HK');
+  save('leling-lang',lang);
+}
+$$('[data-lang]').forEach(function(b){b.addEventListener('click',function(){lang=b.getAttribute('data-lang');applyLang()})});
+applyLang();
+
+/* QR encoder: byte mode, ECC level M, versions 1-10, generated locally */
+var QR_BLOCKS={1:[10,[[1,16]]],2:[16,[[1,28]]],3:[26,[[1,44]]],4:[18,[[2,32]]],5:[24,[[2,43]]],6:[16,[[4,27]]],7:[18,[[4,31]]],8:[22,[[2,38],[2,39]]],9:[22,[[3,36],[2,37]]],10:[26,[[4,43],[1,44]]]};
+var QR_ALIGN={1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+var QR_REM={1:0,2:7,3:7,4:7,5:7,6:7,7:0,8:0,9:0,10:0};
+var GF_EXP=[],GF_LOG=[];
+(function(){var x=1;for(var i=0;i<255;i++){GF_EXP[i]=x;GF_LOG[x]=i;x<<=1;if(x&0x100)x^=0x11d}for(var j=255;j<512;j++)GF_EXP[j]=GF_EXP[j-255]})();
+function gfMul(a,b){return a&&b?GF_EXP[GF_LOG[a]+GF_LOG[b]]:0}
+function rsDivisor(deg){var r=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0].slice(0,deg);r[deg-1]=1;var root=1;
+  for(var i=0;i<deg;i++){for(var j=0;j<r.length;j++){r[j]=gfMul(r[j],root);if(j+1<r.length)r[j]^=r[j+1]}root=gfMul(root,2)}return r}
+function rsRemainder(data,div){var r=div.map(function(){return 0});
+  data.forEach(function(b){var f=b^r.shift();r.push(0);div.forEach(function(c,i){r[i]^=gfMul(c,f)})});return r}
+function qrMatrix(text){
+  var bytes=Array.prototype.slice.call(new TextEncoder().encode(text));
+  var ver=0,cap=0;
+  for(var v=1;v<=10;v++){var d=QR_BLOCKS[v][1].reduce(function(a,g){return a+g[0]*g[1]},0);var need=4+(v>=10?16:8)+bytes.length*8;if(need<=d*8){ver=v;cap=d;break}}
+  if(!ver)return null;
+  var bits=[];function push(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+  push(4,4);push(bytes.length,ver>=10?16:8);bytes.forEach(function(b){push(b,8)});
+  var capBits=cap*8;push(0,Math.min(4,capBits-bits.length));
+  while(bits.length%8)bits.push(0);
+  var data=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+  for(var pad=0;data.length<cap;pad++)data.push(pad%2?0x11:0xec);
+  var ecLen=QR_BLOCKS[ver][0],div=rsDivisor(ecLen),blocks=[],pos=0;
+  QR_BLOCKS[ver][1].forEach(function(g){for(var k=0;k<g[0];k++){var blk=data.slice(pos,pos+g[1]);pos+=g[1];blocks.push({d:blk,e:rsRemainder(blk,div)})}});
+  var out=[];var maxD=Math.max.apply(null,blocks.map(function(b){return b.d.length}));
+  for(i=0;i<maxD;i++)blocks.forEach(function(b){if(i<b.d.length)out.push(b.d[i])});
+  for(i=0;i<ecLen;i++)blocks.forEach(function(b){out.push(b.e[i])});
+  var size=ver*4+17,m=[],fn=[];
+  for(i=0;i<size;i++){m.push(new Array(size).fill(0));fn.push(new Array(size).fill(false))}
+  function set(x,y,val){if(x>=0&&x<size&&y>=0&&y<size){m[y][x]=val;fn[y][x]=true}}
+  function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var dist=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,(dist!==2&&dist!==4)?1:0)}}
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  for(i=0;i<size;i++){if(!fn[6][i])set(i,6,i%2===0?1:0);if(!fn[i][6])set(6,i,i%2===0?1:0)}
+  QR_ALIGN[ver].forEach(function(cy){QR_ALIGN[ver].forEach(function(cx){
+    if((cx===6&&cy===6)||(cx===6&&cy===size-7)||(cx===size-7&&cy===6))return;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0);
+  })});
+  for(i=0;i<9;i++){set(8,i,0);set(i,8,0)}
+  for(i=0;i<8;i++){set(size-1-i,8,0);set(8,size-1-i,0)}
+  set(8,size-8,1);
+  if(ver>=7){var rem=ver;for(i=0;i<12;i++)rem=(rem<<1)^(((rem>>>11)&1)*0x1f25);var vbits=(ver<<12)|rem;
+    for(i=0;i<18;i++){var bit=(vbits>>>i)&1;set(size-11+i%3,Math.floor(i/3),bit);set(Math.floor(i/3),size-11+i%3,bit)}}
+  var bitIdx=0,totalBits=out.length*8+QR_REM[ver];
+  function nextBit(){if(bitIdx>=out.length*8)return 0;var b=(out[bitIdx>>>3]>>>(7-(bitIdx&7)))&1;bitIdx++;return b}
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    for(var vert=0;vert<size;vert++){
+      for(var j=0;j<2;j++){
+        var x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+        if(!fn[y][x]){var b=nextBit();if((x+y)%2===0)b^=1;m[y][x]=b}
+      }
+    }
+  }
+  var fmtData=0; /* ECC M = 00, mask 0 */
+  var frem=fmtData;for(i=0;i<10;i++)frem=(frem<<1)^(((frem>>>9)&1)*0x537);
+  var fmt=((fmtData<<10)|frem)^0x5412;
+  function fbit(i){return (fmt>>>i)&1}
+  for(i=0;i<=5;i++)set(8,i,fbit(i));
+  set(8,7,fbit(6));set(8,8,fbit(7));set(7,8,fbit(8));
+  for(i=9;i<15;i++)set(14-i,8,fbit(i));
+  for(i=0;i<8;i++)set(size-1-i,8,fbit(i));
+  for(i=8;i<15;i++)set(8,size-15+i,fbit(i));
+  set(8,size-8,1);
+  return m;
+}
+function drawQr(canvas,text){
+  var m=qrMatrix(text);if(!m)return false;
+  var n=m.length,quiet=4,scale=Math.max(3,Math.floor(264/(n+quiet*2))),px=(n+quiet*2)*scale;
+  canvas.width=px;canvas.height=px;
+  var ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,px,px);ctx.fillStyle='#000000';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])ctx.fillRect((x+quiet)*scale,(y+quiet)*scale,scale,scale);
+  return true;
+}
+$('#qrBtn').addEventListener('click',function(){
+  var names=done.map(lessonById).filter(Boolean).map(function(l){return l.title});
+  var text='樂齡數碼學堂學習進度\n完成 '+done.length+' / '+LESSONS.length+' 課（'+progressPct()+'%）\n日期：'+new Date().toLocaleDateString('zh-HK')+(names.length?'\n已完成：'+names.slice(0,6).join('、')+(names.length>6?' 等':''):'\n剛剛開始，慢慢學。');
+  var c=$('#qrCanvas');
+  if(drawQr(c,text)){c.hidden=false;$('#qrText').textContent='QR 內容：'+text}
+  else{$('#qrText').textContent='進度內容太長，生成唔到 QR，請直接俾家人睇「我的學習」頁。'}
+});
+
+/* FAQ / feedback / join */
+var FAQ=[
+ ['呢個網站收唔收費？要唔要登入？','完全免費，唔使登入，唔收集個人資料。進度只存在你部機。','免費 登入 收費'],
+ ['唔記得密碼點算？','唔好將密碼話俾任何人。用官方 App 嘅「忘記密碼」功能，或者去社區支援點當面問職員。','密碼 忘記'],
+ ['有人打嚟話係銀行，要驗證碼，點算？','即刻收線，唔好俾驗證碼。自己打去銀行卡背嘅官方電話核實。','銀行 驗證碼 騙局 呃人'],
+ ['字體太細點放大？','撳頁面頂部「字體大細」揀「特大」，或者開「簡易模式」。手機本身都可以喺設定放大字體，課程「放大手機字體」有教。','字體 大字 睇唔清'],
+ ['點列印大字步驟卡？','入課程頁撳「列印大字步驟卡」，再用瀏覽器列印功能。家人陪學區都可以揀課列印。','列印 步驟卡'],
+ ['教材點下載？','去「軟件下載」頁，學員揀筆記 PDF 同 Slide PDF，導師揀手冊同 PPTX，免費下載唔使登入。','下載 教材 pdf'],
+ ['冇智能手機可唔可以學？','可以先睇課程概念同列印步驟卡；社區支援點同長者中心通常有裝置俾你練習，去「支援點」頁搵附近地點。','冇手機 裝置'],
+ ['點報名上堂？','報名系統籌備中。免費社區課程可以去「免費課程」頁，用官方連結報名；唔好撳陌生人傳嚟嘅連結。','報名 課程'],
+ ['AI 講嘢可唔可信？','唔好照單全收。健康、錢、政府服務嘅答案，要去官方網站或者問專業人士核實。','ai 核實'],
+ ['照顧家人好攰，有咩支援？','打照顧者支援專線 182 183，24 小時社工接聽，免費。緊急打 999。','照顧者 攰 支援']
+];
+function renderFaq(term){
+  var terms=expandSynonyms((term||'').trim().toLowerCase());
+  var list=FAQ.filter(function(f){if(!terms.length)return true;var hay=(f[0]+' '+f[1]+' '+f[2]).toLowerCase();return terms.some(function(t){return hay.indexOf(t)>=0})});
+  $('#faqList').innerHTML=list.length?list.map(function(f){return '<div class="faq" style="margin-top:14px"><p><strong>問：'+esc(f[0])+'</strong></p><p>答：'+esc(f[1])+'</p></div>'}).join('')
+    :'<p>搵唔到相關問題，唔緊要。試下打「密碼」「免費」「列印」，或者去社區支援點當面問。</p>';
+}
+renderFaq('');
+$('#faqSearch').addEventListener('input',function(e){renderFaq(e.target.value)});
+function downloadText(name,text){
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+}
+var fbSaved=load('leling-feedback',null);
+if(fbSaved){$('#fb1').value=fbSaved.q1||'';$('#fb2').value=fbSaved.q2||'';$('#fb3').value=fbSaved.q3||''}
+$('#fbSave').addEventListener('click',function(){
+  var v={q1:$('#fb1').value,q2:$('#fb2').value,q3:$('#fb3').value.trim(),date:new Date().toISOString().slice(0,10)};
+  save('leling-feedback',v);
+  $('#fbMsg').textContent='已儲存喺你部機（未有後端，唔會自動傳送）。想交俾導師，請撳「匯出回饋檔案」。';
+});
+$('#fbExport').addEventListener('click',function(){
+  var v={q1:$('#fb1').value,q2:$('#fb2').value,q3:$('#fb3').value.trim()};
+  downloadText('樂齡數碼學堂-學員回饋.txt','樂齡數碼學堂學員回饋\n日期：'+new Date().toLocaleDateString('zh-HK')+'\n1. 課程難唔難跟？'+(v.q1||'（未答）')+'\n2. 字體按鈕夠大？'+(v.q2||'（未答）')+'\n3. 最想學多啲：'+(v.q3||'（未答）')+'\n');
+  $('#fbMsg').textContent='回饋檔案已匯出，可以交俾導師或社區中心。';
+});
+$('#joinExport').addEventListener('click',function(){
+  var text='樂齡數碼學堂查詢資料（籌備中，未傳送）\n類別：'+$('#joinType').value+'\n稱呼：'+$('#joinName').value.trim()+'\n地區：'+$('#joinDistrict').value.trim()+'\n內容：'+$('#joinMsg').value.trim()+'\n日期：'+new Date().toLocaleDateString('zh-HK')+'\n';
+  downloadText('樂齡數碼學堂-查詢資料.txt',text);
+  $('#joinMsgOut').textContent='資料已匯出成檔案留底。留意：呢個唔係報名成功，聯絡方式公布後請再正式聯絡。';
+});
+
+/* gov open data */
+var MTR_LINES={
+ TWL:['荃灣綫',[['TSW','荃灣'],['TWH','大窩口'],['KWH','葵興'],['KWF','葵芳'],['LAK','茘景'],['MEF','美孚'],['LCK','茘枝角'],['CSW','長沙灣'],['SSP','深水埗'],['PRE','太子'],['MOK','旺角'],['YMT','油麻地'],['JOR','佐敦'],['TST','尖沙咀'],['ADM','金鐘'],['CEN','中環']]],
+ KTL:['觀塘綫',[['WHA','黃埔'],['HOM','何文田'],['YMT','油麻地'],['MOK','旺角'],['PRE','太子'],['SKM','石硤尾'],['LOF','樂富'],['WTS','黃大仙'],['DIH','鑽石山'],['CHH','彩虹'],['KOB','九龍灣'],['NTK','牛頭角'],['KWT','觀塘'],['LAT','藍田'],['YAT','油塘'],['TIK','調景嶺']]],
+ ISL:['港島綫',[['KET','堅尼地城'],['HKU','香港大學'],['SYP','西營盤'],['SHW','上環'],['CEN','中環'],['ADM','金鐘'],['WAC','灣仔'],['CAB','銅鑼灣'],['TIH','天后'],['FOH','炮台山'],['NOP','北角'],['QUB','鰂魚涌'],['TAK','太古'],['SWH','西灣河'],['SKW','筲箕灣'],['HFC','杏花邨'],['CHW','柴灣']]],
+ EAL:['東鐵綫',[['ADM','金鐘'],['EXC','會展'],['HUH','紅磡'],['MKK','旺角東'],['KOT','九龍塘'],['TAW','大圍'],['SHT','沙田'],['FOT','火炭'],['RAC','馬場'],['UNI','大學'],['TAP','大埔墟'],['TWO','太和'],['FAN','粉嶺'],['SHS','上水'],['LOW','羅湖'],['LMC','落馬洲']]],
+ TML:['屯馬綫',[['TUM','屯門'],['SIH','兆康'],['TIS','天水圍'],['LOP','朗屏'],['YUL','元朗'],['KSR','錦上路'],['TWW','荃灣西'],['MEF','美孚'],['NAC','南昌'],['AUS','柯士甸'],['ETS','尖東'],['HUH','紅磡'],['HOM','何文田'],['TKW','土瓜灣'],['SUW','宋皇臺'],['KAT','啟德'],['DIH','鑽石山'],['HIK','顯徑'],['TAW','大圍'],['CKT','車公廟'],['STW','沙田圍'],['CIO','第一城'],['SHM','石門'],['TSH','大水坑'],['HEO','恆安'],['MOS','馬鞍山'],['WKS','烏溪沙']]],
+ TKL:['將軍澳綫',[['NOP','北角'],['QUB','鰂魚涌'],['YAT','油塘'],['TIK','調景嶺'],['TKO','將軍澳'],['HAH','坑口'],['POA','寶琳'],['LHP','康城']]],
+ TCL:['東涌綫',[['HOK','香港'],['KOW','九龍'],['OLY','奧運'],['NAC','南昌'],['LAK','茘景'],['TSY','青衣'],['SUN','欣澳'],['TUC','東涌']]],
+ AEL:['機場快綫',[['HOK','香港'],['KOW','九龍'],['TSY','青衣'],['AIR','機場'],['AWE','博覽館']]],
+ DRL:['迪士尼綫',[['SUN','欣澳'],['DIS','迪士尼']]],
+ SIL:['南港島綫',[['ADM','金鐘'],['OCP','海洋公園'],['WCH','黃竹坑'],['LET','利東'],['SOH','海怡半島']]]
+};
+var STA_NAME={};Object.keys(MTR_LINES).forEach(function(k){MTR_LINES[k][1].forEach(function(s){STA_NAME[s[0]]=s[1]})});
+$('#mtrLine').innerHTML=Object.keys(MTR_LINES).map(function(k){return '<option value="'+k+'">'+MTR_LINES[k][0]+'</option>'}).join('');
+function fillStations(){var line=$('#mtrLine').value;$('#mtrSta').innerHTML=MTR_LINES[line][1].map(function(s){return '<option value="'+s[0]+'">'+s[1]+'</option>'}).join('')}
+$('#mtrLine').addEventListener('change',fillStations);fillStations();
+$('#mtrBtn').addEventListener('click',function(){
+  var line=$('#mtrLine').value,sta=$('#mtrSta').value,box=$('#mtrResult');
+  box.innerHTML='<p>查緊下一班車…</p>';
+  fetch('https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line='+line+'&sta='+sta+'&lang=TC')
+   .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+   .then(function(d){
+     var rec=d&&d.data&&d.data[line+'-'+sta];
+     if(!rec||d.status===0){box.innerHTML='<p>暫時查唔到呢站嘅班次（可能非服務時間），請睇車站顯示屏或港鐵官方 App。</p>';return}
+     var html='';
+     ['UP','DOWN'].forEach(function(dir){
+       (rec[dir]||[]).slice(0,4).forEach(function(t){
+         html+='<div class="eta-row"><span>往 <strong>'+esc(STA_NAME[t.dest]||t.dest)+'</strong>（'+esc(t.plat)+'號月台）</span><strong>'+(t.ttnt==='0'?'即將到站':esc(t.ttnt)+' 分鐘')+'</strong></div>';
+       });
+     });
+     box.innerHTML=html?html+'<p class="src">即時數據，更新時間 '+(d.curr_time||'')+'。時間係預計，以車站顯示為準。</p>':'<p>暫時冇班次資料，請睇車站顯示屏。</p>';
+   }).catch(function(){box.innerHTML='<p>網絡連唔到即時數據，唔緊要：請睇車站顯示屏，或者用港鐵官方 App 查。</p>'});
+});
+$('#kmbBtn').addEventListener('click',function(){
+  var route=$('#kmbRoute').value.trim().toUpperCase(),box=$('#kmbResult');
+  if(!route){box.innerHTML='<p>請先打巴士路線號碼，例如 1 或 68X。</p>';return}
+  box.innerHTML='<p>查緊 '+esc(route)+' 號巴士到站時間…</p>';
+  var base='https://data.etabus.gov.hk/v1/transport/kmb/';
+  Promise.all([
+    fetch(base+'route/'+encodeURIComponent(route)+'/outbound/1').then(function(r){return r.json()}),
+    fetch(base+'route/'+encodeURIComponent(route)+'/inbound/1').then(function(r){return r.json()}).catch(function(){return null}),
+    fetch(base+'route-eta/'+encodeURIComponent(route)+'/1').then(function(r){return r.json()})
+  ]).then(function(res){
+    var eta=(res[2]&&res[2].data)||[];
+    if(!eta.length){box.innerHTML='<p>查唔到 '+esc(route)+' 號嘅到站資料。可能路線號碼打錯、非服務時間，或者唔係九巴／龍運路線。請核對路線，或者用巴士公司官方 App。</p>';return}
+    var dirs={O:res[0]&&res[0].data,I:res[1]&&res[1].data};
+    var html='';
+    ['O','I'].forEach(function(dir){
+      var rows=eta.filter(function(e){return e.dir===dir&&e.eta_seq===1});
+      if(!rows.length)return;
+      var dest=dirs[dir]?dirs[dir].dest_tc:(rows[0].dest_tc||'');
+      html+='<h4>往 '+esc(dest)+'</h4>';
+      rows.slice(0,12).forEach(function(e){
+        var mins=e.eta?Math.max(0,Math.round((new Date(e.eta)-new Date())/60000)):null;
+        html+='<div class="eta-row"><span>第 '+e.seq+' 站</span><strong>'+(mins===null?'未有預計':mins===0?'即將到站':'約 '+mins+' 分鐘')+'</strong></div>';
+      });
+    });
+    box.innerHTML=html+'<p class="src">即時預計，只顯示每站下一班；站名請對照巴士站牌。數據時間 '+(res[2].generated_timestamp||'')+'。</p>';
+  }).catch(function(){box.innerHTML='<p>網絡連唔到即時數據，唔緊要：請睇巴士站顯示屏，或者用巴士公司官方 App。</p>'});
+});
+var GOV=null;
+function govCard(title,body){return '<section class="card" style="margin-top:14px"><h4 style="margin-top:0">'+esc(title)+'</h4><p style="margin:0">'+body+'</p></section>'}
+function renderCentres(term){
+  if(!GOV)return;
+  var t=(term||'').trim();
+  var list=GOV.centres.filter(function(c){return !t||(c.n+c.o+c.d+c.a).indexOf(t)>=0});
+  $('#centreList').innerHTML='<p class="dl-count">共 '+list.length+' 間'+(t?'':'（顯示首 10 間，打地區搜尋）')+'</p>'
+    +list.slice(0,t?30:10).map(function(c){return govCard(c.n,'<span class="pill teal">'+esc(c.t)+'</span> <span class="pill">'+esc(c.d)+'</span><br>機構：'+esc(c.o)+'<br>'+esc(c.a)+(c.p?'<br>電話：'+esc(c.p):''))}).join('')
+    +(list.length>(t?30:10)?'<p>仲有更多，請打地區或中心名縮窄搜尋。</p>':'');
+}
+function renderSports(term){
+  if(!GOV)return;
+  var t=(term||'').trim();
+  var list=GOV.sports.filter(function(c){return !t||(c.n+c.d+c.a).indexOf(t)>=0});
+  $('#sportsList').innerHTML='<p class="dl-count">共 '+list.length+' 個體育館'+(t?'':'（顯示首 8 個，打地區搜尋）')+'</p>'
+    +list.slice(0,t?20:8).map(function(c){return govCard(c.n,'<span class="pill">'+esc(c.d)+'</span><br>'+esc(c.a)+(c.h?'<br>開放時間：'+esc(c.h):'')+(c.p?'<br>電話：'+esc(c.p):''))}).join('');
+}
+function renderGov(){
+  if(!GOV)return;
+  renderCentres('');renderSports('');
+  var today=new Date();today.setHours(0,0,0,0);
+  var hol=GOV.holidays.filter(function(h){var d=new Date(+h.d.slice(0,4),+h.d.slice(4,6)-1,+h.d.slice(6,8));return d>=today}).slice(0,8);
+  $('#holidayList').innerHTML=hol.map(function(h){
+    var d=new Date(+h.d.slice(0,4),+h.d.slice(4,6)-1,+h.d.slice(6,8));
+    return '<div class="eta-row"><span><strong>'+esc(h.n)+'</strong></span><span>'+d.toLocaleDateString('zh-HK',{year:'numeric',month:'long',day:'numeric',weekday:'short'})+'</span></div>';
+  }).join('')||'<p>快照假期已過晒，請去政府網站查最新假期。</p>';
+  $('#popList').innerHTML='<table class="pop"><thead><tr><th>地區</th><th>65歲或以上（千人）</th><th>佔該區</th></tr></thead><tbody>'
+    +GOV.population.map(function(r){return '<tr><td>'+esc(r.d)+'</td><td>'+r.seniorK+'</td><td>'+r.pct+'%</td></tr>'}).join('')+'</tbody></table>';
+}
+fetch('govdata.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()})
+ .then(function(d){GOV=d;renderGov()})
+ .catch(function(){
+   $('#centreList').innerHTML='<p>長者中心快照載入唔到，請稍後再試，或者去社會福利署網站查。</p>';
+   $('#sportsList').innerHTML='<p>體育館快照載入唔到，請去康文署網站查。</p>';
+   $('#holidayList').innerHTML='<p>假期快照載入唔到，請去 1823 網站查公眾假期。</p>';
+ });
+$('#centreSearch').addEventListener('input',function(e){renderCentres(e.target.value)});
+$('#sportsSearch').addEventListener('input',function(e){renderSports(e.target.value)});
+
+
+applySettings(); renderHome(); renderCourses(); renderDownloads();
+</script>
+</body>
+</html>
