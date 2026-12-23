@@ -1,0 +1,52 @@
+name: Deploy site and materials
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  materials:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fonts and tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk libreoffice-impress zip > /dev/null
+          pip install -q python-pptx reportlab pillow weasyprint
+      - name: Generate 56 lessons materials
+        run: ./build_materials.sh
+      - name: Publish release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v1.0 >/dev/null 2>&1 || gh release create v1.0 --title "樂齡數碼學堂教材 v1.0" --notes "14 個軟件 × 4 堂 = 56 堂教材：每堂筆記 PDF、Slide PPTX、Slide PDF。教育用途，軟件功能以官方最新版本為準。"
+          gh release upload v1.0 release-assets/*.zip --clobber
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp index.html .nojekyll manifest.json sw.js courses.json support-points.json govdata.json _site/
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
