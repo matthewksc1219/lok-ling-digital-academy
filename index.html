@@ -249,6 +249,11 @@ body.simple .simple-tasks{display:grid;gap:14px;margin-top:24px}
 .sw-lesson .sw-lesson-main{flex:1 1 auto;min-width:0}
 .sw-lesson h4{margin:2px 0 4px;font-size:calc(var(--fs)*1.08);line-height:1.5;font-weight:900}
 .sw-lesson p{margin:0 0 10px;color:var(--muted)}
+.lesson-dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+.lesson-dl .btn{flex:1 1 220px;min-height:64px;font-size:calc(var(--fs)*1.05)}
+.unit-lessons{margin-top:14px;border-top:1px solid var(--line)}
+.unit-lesson{padding:16px 0;border-bottom:1px solid var(--line)}
+.unit-lesson h5{margin:0;font-size:calc(var(--fs)*1.02);line-height:1.5}
 .ready-line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ask-line{background:var(--amber-soft);border-radius:var(--radius-sm);padding:18px 22px;margin-top:16px;font-weight:800}
 
@@ -774,7 +779,7 @@ body.contrast .mascot-card img,body.contrast .follow-bear{border:3px solid #fff}
     </div>
     <p class="sub" id="libNote">學員資源庫：揀軟件下載 4 堂教材。教材可免費俾社區教學使用，請勿改作商業出售（暫定授權）。全部公開免費，唔使登入。</p>
     <p class="sub">14 個軟件，每個軟件 4 堂，合共 56 堂。每堂教材已備妥：筆記 PDF、Slide PPTX、Slide PDF。</p>
-    <div class="callout tip" style="margin-top:0"><strong>點樣下載？</strong>新封面版教材（老友記數碼學堂＋樂樂老師）上載中（Release v4.0）；上載完成前，請用下面舊版連結下載，內容一樣。檔案係 zip 壓縮檔，下載後撳開就可以睇入面嘅筆記同 Slide。<div class="btn-row"><a class="btn amber" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v4.0/lok-ling-all-student-100-lessons.zip">📥 新封面版全套 100 堂學員包（上載中）</a><a class="btn ghost" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v1.0/lok-ling-all-56-lessons.zip">舊版全套 56 堂（即刻下載）</a></div></div>
+    <div class="callout tip" style="margin-top:0"><strong>點樣下載？好簡單：</strong>搵到想學嗰課，撳「下載筆記 PDF」或者「下載 Slide PDF」大按鈕，撳一下就直接下載嗰課嘅 PDF，唔使搞 zip、唔使解壓。35 個單元 140 堂，堂堂都可以逐課下載。全套 zip 保留俾導師同識用嘅朋友。<div class="btn-row"><a class="btn amber" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v4.0/lok-ling-all-student-100-lessons.zip">📥 新封面版全套 100 堂學員包（上載中）</a><a class="btn ghost" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v1.0/lok-ling-all-56-lessons.zip">舊版全套 56 堂（即刻下載）</a></div></div>
     <section class="card" id="lifeSection">
       <h3 style="margin-top:0">生活主題教材：11 個主題 · 44 堂</h3>
       <p class="sub" id="lifeNote">學員包：筆記 PDF＋Slide PDF。每個主題 4 堂，免費下載，唔使登入。</p>
@@ -1427,6 +1432,19 @@ function swMatches(sw){
   var hay=(sw.name+' '+sw.use+' '+sw.lessons.map(function(l){return l[0]+' '+l[1]}).join(' ')).toLowerCase();
   return hay.indexOf(t)>=0;
 }
+var SINGLE_PDF_BASE='https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v5.0/';
+var UNIT_LESSON_TITLES={"scam-drill": ["假冒銀行短訊點拆穿", "AI假聲扮家人點核實", "投資騙局情景拆解", "防騙視伏App實操"], "health-tech": ["認識HA／Go覆診概念", "運動手環點樣用", "血壓步數記錄習慣", "食藥提醒設定概念"], "transport": ["Google／Maps搵路入門", "巴士到站時間點睇", "港鐵乘車手機幫手", "的士App概念與求助"], "password-security": ["定一個好密碼", "雙重認證點開啟", "唔共用密碼守則", "手機遺失點處理"], "accessibility": ["粵語語音輸入", "放大鏡與放大顯示", "字幕功能點開啟", "聽力輔助與緊急聯絡"], "online-shopping": ["認識網購平台與揀貨概念", "外賣平台點餐概念", "分辨真假網站與廣告", "退款／退貨與陷阱應對"], "cloud-backup": ["認識雲端與iCloud概念", "認識Google／Drive概念", "免費空間管理與整理", "備份檢查習慣與還原概念"], "media-entertainment": ["音樂串流入門概念", "電子書閱讀入門", "公共圖書館電子資源", "耳機使用與護耳習慣"], "ai-creation-advanced": ["AI寫歌概念與欣賞", "AI配音概念與朗讀", "舊相修復與上色概念", "版權／肖像與分辨假圖"], "smart-home": ["認識智能燈概念", "語音助手生活應用", "視像門鈴概念與禮儀", "私隱安全與唔亂裝裝置"], "bigdata-privacy": ["咩係數據同數據來源", "手機App權限檢查實操", "健康數據睇趨勢", "圖表／AI核實與私隱守則"], "photo-editing": ["影相基本功／光線同構圖", "影人像同風景技巧", "簡單修圖／光暗裁剪", "相片分享同備份安全"], "e-wallet-advanced": ["PayMe認識同安全", "轉數快FPS點用", "繳費靈同繳費安全", "限額設定同防騙核實"], "online-booking": ["醫院覆診預約概念", "政府服務預約與智方便", "圖書館服務／續借預約電子資源", "康文署場地預約概念"], "social-media-safety": ["Facebook私隱設定", "Instagram基本與私隱", "分辨假帳戶與假消息", "帳戶被盜點處理"], "ai-assistant-practice": ["用AI查資料", "AI寫祝福語同訊息", "AI翻譯同讀寫幫手", "AI安排行程同核實答案"], "streaming-advanced": ["串流平台認識", "字幕同語言設定", "家長控制同帳戶安全", "投影電視同慳數據"], "e-reading-audiobooks": ["圖書館電子書入門", "有聲書點聽", "字體大小同護眼", "借閱到期同版權"], "travel-tech": ["機票酒店格價概念", "電子登機證同行程文件", "翻譯App同離線地圖", "旅行上網同防騙"], "home-safety-tech": ["智能門鈴認識", "跌倒偵測概念", "緊急求助裝置（平安鐘概念）", "私隱同安裝安排"], "digital-legacy": ["重要文件數碼整理", "相片文件備份（3／2／1概念）", "家人共享安排", "身後數碼安排概念"]};
+function lessonPdfBtns(id,n){
+  return '<div class="lesson-dl">'
+    +'<a class="btn amber" href="'+SINGLE_PDF_BASE+'lokling-'+id+'-lesson'+n+'-notes.pdf">📥 下載筆記 PDF</a>'
+    +'<a class="btn" href="'+SINGLE_PDF_BASE+'lokling-'+id+'-lesson'+n+'-slide.pdf">📥 下載 Slide PDF</a></div>';
+}
+function unitLessonRows(id){
+  var ts=UNIT_LESSON_TITLES[id]||[];
+  return '<div class="unit-lessons">'+ts.map(function(t,i){
+    return '<div class="unit-lesson"><h5>第 '+(i+1)+' 堂：'+esc(t)+'</h5>'+lessonPdfBtns(id,i+1)+'</div>';
+  }).join('')+'</div>';
+}
 function renderDownloads(){
   $('#swChips').innerHTML='<button data-swchip="all" aria-pressed="'+(swBatch==='all')+'">全部 14 個</button>'
     +[1,2,3].map(function(b){
@@ -1450,7 +1468,8 @@ function renderDownloads(){
         return '<div class="sw-lesson"><span class="num" aria-hidden="true">'+(i+1)+'</span>'
           +'<div class="sw-lesson-main"><h4>第 '+(i+1)+' 堂：'+esc(l[0])+'</h4>'
           +'<p><strong>第一學習目標：</strong>'+esc(l[1])+'</p>'
-          +'<div class="ready-line"><span class="pill teal">教材已備妥</span><span class="pill">筆記 PDF</span><span class="pill">Slide PPTX</span><span class="pill">Slide PDF</span></div>'
+          +'<div class="ready-line"><span class="pill teal">教材已備妥</span><span class="pill">筆記 PDF</span><span class="pill">Slide PDF</span></div>'
+          +((typeof currentLib!=='undefined'&&currentLib==='teacher')?'':lessonPdfBtns(sw.id,i+1))
           +'</div></div>';
       }).join('')
       +'<div class="btn-row"><a class="btn" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v4.0/lok-ling-'+sw.id+'-'+((typeof currentLib!=='undefined'&&currentLib==='teacher')?'teacher':'student')+'-4-lessons.zip">📥 新封面版「'+esc(sw.name)+'」4 堂（上載中）</a>'
@@ -1903,7 +1922,8 @@ function renderLifeDownloads(){
     var file='lok-ling-life-'+t.id+(tutor?'-teacher':'-student')+'-4-lessons.zip';
     return '<section class="life-card"><h4>'+esc(t.name)+'</h4><p>'+esc(t.desc)+'</p>'
       +'<span class="meta"><span class="pill">4 堂</span><span class="pill teal">'+(tutor?'導師包':'學員包')+'</span></span>'
-      +'<div class="btn-row"><a class="btn'+(tutor?'':' amber')+'" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v4.0/'+file+'">📥 下載「'+esc(t.name)+'」'+(tutor?'導師包':'學員包')+'（zip）</a></div></section>';
+      +(tutor?'':unitLessonRows(t.id))
+      +'<div class="btn-row"><a class="btn ghost" href="https://github.com/matthewksc1219/lok-ling-digital-academy/releases/download/v4.0/'+file+'">📦 全套 4 堂 zip（識用先撳）</a></div></section>';
   }).join('');
 }
 
@@ -2165,7 +2185,8 @@ function renderNewDownloads(){
       var mb=((tutor?t.teacher_zip_bytes:t.student_zip_bytes)/1048576).toFixed(1);
       return '<section class="life-card" style="border-top:8px solid #'+t.accent+'"><h4>'+esc(t.name)+'</h4><p>'+esc(t.desc)+'</p>'
         +'<span class="meta"><span class="pill">新增課程 · 第'+t.batch+'批</span><span class="pill teal">4 堂 · '+(tutor?'導師包':'學員包')+' · 約 '+mb+' MB</span></span>'
-        +'<div class="btn-row"><a class="btn'+(tutor?'':' amber')+'" href="'+base+file+'">📥 下載「'+esc(t.name)+'」'+(tutor?'導師包':'學員包')+'（zip）</a></div></section>';
+        +(tutor?'':unitLessonRows(t.id))
+        +'<div class="btn-row"><a class="btn ghost" href="'+base+file+'">📦 全套 4 堂 zip（識用先撳）</a></div></section>';
     }).join('');
 }
 var _renderLifeOrig=renderLifeDownloads;
