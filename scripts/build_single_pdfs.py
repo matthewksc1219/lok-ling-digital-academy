@@ -1,9 +1,19 @@
 #!/usr/bin/env python3
 # 生成逐課單一 PDF（筆記+Slide），檔名 lokling-<unit>-lesson<N>-notes/slide.pdf
 # 用法: python3 scripts/build_single_pdfs.py [unit-id ...]  (無參數=全部35單元140堂280檔)
-import os, sys, subprocess, importlib, shutil
+import os, sys, subprocess, importlib, shutil, base64
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "materials-src")
+# 吉祥物 jpg 係 binary，snapshot push 帶唔到；repo 存 .jpg.b64 文字版，欠 jpg 時自動還原
+def ensure_brand():
+    brand = os.path.join(SRC, "brand"); os.makedirs(brand, exist_ok=True)
+    for name in ("mascot-wave-circle", "mascot-tablet-circle", "mascot-thumb-circle"):
+        jpg = os.path.join(brand, name + ".jpg"); b64 = jpg + ".b64"
+        if not os.path.exists(jpg) and os.path.exists(b64):
+            with open(b64, encoding="utf-8") as f, open(jpg, "wb") as g:
+                g.write(base64.b64decode(f.read()))
+            print("restored", jpg, flush=True)
+ensure_brand()
 OUT = os.environ.get("SINGLE_PDF_OUT", os.path.join(ROOT, "single-pdf-out"))
 TMP = os.path.join(ROOT, "single-pdf-tmp")
 os.makedirs(OUT, exist_ok=True); os.makedirs(TMP, exist_ok=True)
