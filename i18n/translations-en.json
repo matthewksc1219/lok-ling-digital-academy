@@ -1,0 +1,1356 @@
+{
+  "_meta": {
+    "locale": "en",
+    "sourceLocale": "zh-Hant-HK",
+    "sourceFile": "index.html (lok-ling-digital-academy deploy package)",
+    "sourceDate": "2026-12-24",
+    "version": "1.0",
+    "notes": "Keys mirror the Traditional Chinese source: lessons/software/lifeTopics/categories by their existing ids; sections by view name. Empty string means the source field is empty (fallback keeps source). Templates use {placeholders}. Proper nouns kept in original form; English adds a bracketed explanation."
+  },
+  "brand": {
+    "name": "Lo Yau Gei Digital Academy",
+    "subtitle": "Teacher Lok Lok learns with you slowly — no need to be afraid",
+    "pageTitle": "Lo Yau Gei Digital Academy | Teacher Lok Lok learns with you slowly — no need to be afraid",
+    "metaDescription": "Lo Yau Gei Digital Academy: Teacher Lok Lok learns with you slowly — no need to be afraid. Free IT education for older adults in Hong Kong, with large text and large buttons: phones, government services, anti-scam skills and staying in touch with family.",
+    "tagline": "Free learning · No login · Large text, large buttons",
+    "mascotAlt": "Mascot “Teacher Lok Lok” learning slowly with you"
+  },
+  "header": {
+    "simpleMode": "Simple mode",
+    "exitSimpleMode": "Exit simple mode",
+    "textSize": "Text size",
+    "standard": "Standard",
+    "large": "Large",
+    "extraLarge": "Extra large",
+    "darkMode": "Dark mode",
+    "language": "Language",
+    "weatherLoading": "🌤 Loading weather… (Hong Kong Observatory open data)",
+    "navGroups": {
+      "learn": "Learn",
+      "downloads": "Downloads",
+      "lifeSupport": "Daily support"
+    },
+    "nav": {
+      "home": "Home",
+      "courses": "All lessons",
+      "mine": "My learning",
+      "downloads": "Software downloads",
+      "freeCourses": "Free courses",
+      "family": "Family learning together",
+      "teacher": "Tutor zone",
+      "scam": "Anti-scam zone",
+      "supportPoints": "Support points",
+      "gov": "Daily information",
+      "community": "Community support",
+      "help": "Q&A and feedback"
+    },
+    "bottomNav": {
+      "home": "Home",
+      "courses": "Lessons",
+      "downloads": "Downloads",
+      "scam": "Anti-scam",
+      "mine": "Mine"
+    }
+  },
+  "categories": {
+    "phone": {
+      "name": "Phone basics",
+      "desc": "Bigger text, Wi-Fi, taking and sending photos: the everyday basics you use most."
+    },
+    "gov": {
+      "name": "Government services",
+      "desc": "What 智方便 (iAM Smart), 醫健通 (eHealth) and HA Go are, and how to start using them with confidence."
+    },
+    "scam": {
+      "name": "Anti-scam safety",
+      "desc": "Don’t tap unknown links, don’t give verification codes, call the official number to verify."
+    },
+    "family": {
+      "name": "Staying in touch with family",
+      "desc": "WhatsApp video calls and voice messages to stay close to family."
+    },
+    "life": {
+      "name": "Everyday convenience",
+      "desc": "Safe e-payment, weather and transport, finding your way when out."
+    },
+    "ai": {
+      "name": "AI for beginners",
+      "desc": "How to use AI questions and answers, how to verify answers, and never give personal details."
+    }
+  },
+  "lessons": {
+    "phone-1": {
+      "title": "Make phone text bigger and easier to read",
+      "level": "Beginner",
+      "goal": "Learn to enlarge the text on your phone, so messages and news are easy to read without squinting.",
+      "steps": [
+        "Open “Settings” on your phone",
+        "Tap “Display” or “Screen”",
+        "Tap “Font size” (text size)",
+        "Slide the bar to the right and the text will get bigger",
+        "Go back to the home screen and open an app to check if it suits you"
+      ],
+      "tip": "Different phone brands use slightly different names. Look for “Display” or “Font” and you are in the right place.",
+      "faqQ": "After enlarging, the screen shows less. Is that normal?",
+      "faqA": "Yes, that is normal. Bigger text means less fits on one page, so you scroll a bit more. Choose a size that is comfortable and not too crowded.",
+      "safety": "",
+      "keywords": "font text size settings cannot read"
+    },
+    "phone-2": {
+      "title": "Connect to your home Wi-Fi",
+      "level": "Beginner",
+      "goal": "Learn to connect to your home Wi-Fi, so the internet is faster and you do not use up your mobile data.",
+      "steps": [
+        "Open “Settings” and tap “Wi-Fi”",
+        "Wait a moment and nearby networks will be listed",
+        "Tap the name of your home network",
+        "Enter the Wi-Fi password (usually printed under the router or on the installation sheet)",
+        "When you see “Connected” next to the name, it has worked"
+      ],
+      "tip": "Passwords are case-sensitive, so type slowly. If you make a mistake, delete it and try again.",
+      "faqQ": "How do I know if I am connected to Wi-Fi?",
+      "faqA": "Look at the top of the phone. A fan-shaped Wi-Fi icon means you are connected.",
+      "safety": "Do not join unknown free Wi-Fi when you are out, and never log in to your bank on such a network. Do not give your home Wi-Fi password to strangers.",
+      "keywords": "wifi internet network password"
+    },
+    "phone-3": {
+      "title": "Take photos and send them to family",
+      "level": "Beginner",
+      "goal": "Learn to take a photo, then send it to family on WhatsApp to share.",
+      "steps": [
+        "Open the “Camera” app",
+        "Point at what you want to photograph and tap the white circle in the middle",
+        "Open WhatsApp and tap into a family member’s chat",
+        "Tap “+” or the paperclip icon and choose “Photos”",
+        "Choose the photo and tap “Send”"
+      ],
+      "tip": "Wipe the lens before taking a photo and the picture will be much clearer.",
+      "faqQ": "Does sending photos use a lot of data?",
+      "faqA": "At home on Wi-Fi, it uses no mobile data. Before sending many photos, it is best to wait until you are home.",
+      "safety": "Before sending, think: does the photo show an identity card, a bank card or your home address? If so, do not send it.",
+      "keywords": "camera photo send picture"
+    },
+    "gov-1": {
+      "title": "What is 智方便 (iAM Smart)? How to start",
+      "level": "Beginner",
+      "goal": "Understand that 智方便 (iAM Smart, Hong Kong’s digital identity platform) lets you log in to different government services without remembering many passwords.",
+      "steps": [
+        "First, the idea: 智方便 (iAM Smart) is like an “electronic key” that proves you are you",
+        "Download the official “智方便” (iAM Smart) app from your phone’s official app store",
+        "Follow the steps in the app to register; if needed, staff at a registration centre can help",
+        "Once registered, choose “智方便” (iAM Smart) when logging in to government services",
+        "If you are unsure, ask in person at a community support point or registration centre"
+      ],
+      "tip": "There is no rush to finish registering in one go. Learn about it first, and ask family or community support staff to go through it slowly with you.",
+      "faqQ": "Without 智方便 (iAM Smart), can I still use government services?",
+      "faqA": "Yes. Many services can still be handled in person at an office. 智方便 (iAM Smart) simply gives you one more convenient choice.",
+      "safety": "Use only the official app. Never download from a link in a text message or chat. When registering, never give your password or verification code to anyone, including someone who claims to be helping you register.",
+      "keywords": "iAM Smart government login identity"
+    },
+    "gov-2": {
+      "title": "醫健通 (eHealth): the idea of seeing your health records",
+      "level": "Beginner",
+      "goal": "Understand that 醫健通 (eHealth, the electronic health record platform) lets you see appointments and health information.",
+      "steps": [
+        "First, the idea: 醫健通 (eHealth) brings your records from different medical organisations together for you to see",
+        "Download the official “醫健通” (eHealth) app from the official app store",
+        "Follow the steps to register and log in; if you get stuck, ask at a clinic or community support point",
+        "After logging in you can see appointments, medication records and more (as shown in the app)",
+        "If a record is unclear, ask the doctor at your next visit. Do not guess"
+      ],
+      "tip": "The first time, look through it together with family and get used to the screens slowly.",
+      "faqQ": "Can my family help me look at 醫健通 (eHealth)?",
+      "faqA": "With your consent, you can authorise a family carer through the official function. Follow the official steps to authorise; never simply give your password to family to log in.",
+      "safety": "Health information is very private. Never give your login password to anyone, do not log in on public Wi-Fi, and remember to log out when finished.",
+      "keywords": "eHealth health appointment hospital"
+    },
+    "gov-3": {
+      "title": "HA Go: the idea of appointments and queues",
+      "level": "Next step",
+      "goal": "Understand that HA Go is the Hospital Authority app for seeing follow-up appointments and waiting information.",
+      "steps": [
+        "First, the idea: HA Go helps you see appointments at public hospitals and clinics",
+        "Download the official “HA Go” app from the official app store",
+        "Follow the steps to register and link your appointment records",
+        "Before a follow-up visit, open the app to check the date, time and place",
+        "At the clinic, register and wait for your number as shown in the app or on site"
+      ],
+      "tip": "The night before a follow-up, open the app to confirm the time and place once, so you do not go to the wrong place.",
+      "faqQ": "What if I cannot use HA Go?",
+      "faqA": "That is completely fine. Bring your appointment slip to the clinic and you can still see the doctor. The app is only a convenience, not a must.",
+      "safety": "Download only the official app. If someone calls and asks you to pay or give a verification code inside HA Go, it is a scam. Do not believe it.",
+      "keywords": "HA Go Hospital Authority follow-up queue appointment"
+    },
+    "scam-1": {
+      "title": "Three anti-scam moves: don’t tap, don’t give, do verify",
+      "level": "Beginner",
+      "goal": "Remember three moves: do not tap unknown links, do not give verification codes, and call the official number to verify.",
+      "steps": [
+        "Move 1, “don’t tap”: do not tap links from unknown sources",
+        "Move 2, “don’t give”: never give verification codes or passwords, whoever asks",
+        "Move 3, “verify”: call the official number on the back of your bank card, or call your family member’s old number",
+        "If unsure, stop and talk it over with family first",
+        "Remember: a real bank or government department will not rush you to transfer money at once"
+      ],
+      "tip": "Write the three moves down and stick them next to your phone, so you can glance at them when a suspicious message arrives.",
+      "faqQ": "The caller knew my name. Does that mean it is real?",
+      "faqA": "No. Scammers may learn your name from elsewhere. Knowing your name does not make it real; you must still verify.",
+      "safety": "Never give your verification code or password to anyone. Giving the code is like handing someone the key to your account.",
+      "keywords": "scam fraud verification code link verify"
+    },
+    "scam-2": {
+      "title": "Fake bank text messages: how to tell",
+      "level": "Beginner",
+      "goal": "Learn to spot fake bank text messages, so a link cannot trick you.",
+      "steps": [
+        "Watch for pressure: “act now” and “your account will be frozen” are common scare words",
+        "Check the link address. If it looks odd and is not the bank’s real name, do not tap it",
+        "Do not tap the link in the message; open your bank’s official app yourself",
+        "Or call the official number on the back of your bank card and ask",
+        "Once you confirm all is well, delete the message"
+      ],
+      "tip": "If the bank really has a problem, it will ask you to visit a branch or call the official number. It will not ask you to tap a link and enter your password.",
+      "faqQ": "I already tapped the link. What should I do?",
+      "faqA": "Stop at once and enter nothing. Call the official number on the back of your bank card and tell the staff; they will guide you.",
+      "safety": "Never enter your bank login name, password or verification code on a page reached from a text-message link.",
+      "keywords": "bank text message fake link scam"
+    },
+    "scam-3": {
+      "title": "Fake family requests for help: how to verify",
+      "level": "Beginner",
+      "goal": "When a “family member” asks for help from a new number, learn to verify first, then help.",
+      "steps": [
+        "Pause. Do not transfer money at once just because you are worried",
+        "Call your family member’s original old number to check",
+        "Or ask a question only family would know",
+        "If you cannot get through, contact other family members to confirm together",
+        "Only help once you are sure it is really family; if unsure, do not transfer money"
+      ],
+      "tip": "Agree a “secret word” with family. In a real emergency they say the word, and everyone feels reassured.",
+      "faqQ": "The voice sounds just like my son. Is it real?",
+      "faqA": "Scammers can now imitate voices with technology. Even if the voice sounds right, call the old number to verify.",
+      "safety": "Do not keep it secret just because they said “don’t tell anyone”. Real family will not stop you checking with other family members.",
+      "keywords": "family help fake transfer money scam"
+    },
+    "family-1": {
+      "title": "WhatsApp video calls: see your family’s faces",
+      "level": "Beginner",
+      "goal": "Learn to make WhatsApp video calls and chat face to face with family.",
+      "steps": [
+        "Open WhatsApp and tap into a family member’s chat",
+        "Tap the video camera icon at the top right",
+        "Wait for them to answer and you will see their face",
+        "Hold the phone a little further away so your whole face is in view",
+        "When finished, tap the red phone button to hang up"
+      ],
+      "tip": "Sit somewhere with good light and do not sit with light behind you, so the other person can see you clearly.",
+      "faqQ": "They cannot hear me. What can I do?",
+      "faqA": "Check the phone is not muted and the volume is turned up. If it still fails, hang up and call again; that usually works.",
+      "safety": "Do not answer video calls from people you do not know. If you answer and something feels wrong, hang up at once.",
+      "keywords": "whatsapp video call family"
+    },
+    "family-2": {
+      "title": "WhatsApp voice messages: no typing needed",
+      "level": "Beginner",
+      "goal": "Learn to record voice messages, so slow typing is no problem.",
+      "steps": [
+        "Open WhatsApp and tap into a family member’s chat",
+        "Press and hold the microphone icon at the bottom right",
+        "Speak to the phone; let go when finished and it sends",
+        "If you sent it by mistake, press and hold the message and choose “Delete”",
+        "To hear a family voice message, tap the play button on it"
+      ],
+      "tip": "Think first, then speak slowly, one sentence at a time, so the other person hears clearly.",
+      "faqQ": "I want to cancel halfway through recording. How?",
+      "faqA": "While holding the microphone, slide left to cancel; nothing will be sent.",
+      "safety": "Never say passwords, verification codes or bank details in a voice message.",
+      "keywords": "whatsapp voice message recording"
+    },
+    "family-3": {
+      "title": "Save family contacts and find people faster",
+      "level": "Beginner",
+      "goal": "Learn to save family phone numbers as contacts, so you do not need to remember numbers.",
+      "steps": [
+        "Open the “Contacts” or “Phone” app",
+        "Tap “+” to add a new contact",
+        "Enter your family member’s name and phone number",
+        "Tap “Save”",
+        "After that, just tap the name to call"
+      ],
+      "tip": "Add a “★” before a family member’s name and important contacts will sit at the front, easy to find.",
+      "faqQ": "I saved a wrong number. How do I fix it?",
+      "faqA": "Tap into that contact, tap “Edit”, correct it and save again.",
+      "safety": "If a stranger asks you to save their number as “Bank” or “Family”, do not do it. That is a scam trick.",
+      "keywords": "contacts phone family emergency"
+    },
+    "life-1": {
+      "title": "八達通 (Octopus) and e-payment: use them safely",
+      "level": "Beginner",
+      "goal": "Understand the convenience of e-payment, and how to protect your money.",
+      "steps": [
+        "First, the idea: 八達通 (Octopus, Hong Kong’s stored-value card) and e-payment both pay with money in your phone or card",
+        "Check the amount carefully before tapping your card or confirming",
+        "Never give your payment password or verification code to anyone",
+        "Check your transaction records regularly; ask your bank or family at once about any you do not recognise",
+        "If your card or phone is lost, call the official number at once to report it"
+      ],
+      "tip": "If a payment feels unsure, stop and ask clearly. Do not let anyone rush you into paying.",
+      "faqQ": "Someone says they will give me money and asks me to scan their code. Is it safe?",
+      "faqA": "Be careful. Scanning a code may mean you are paying. Do not scan codes given by people you do not know.",
+      "safety": "Anyone who says “give me the verification code and I will refund you” is running a scam. A refund never needs your verification code.",
+      "keywords": "Octopus e-payment payment safety money"
+    },
+    "life-2": {
+      "title": "Check weather and transport before going out",
+      "level": "Beginner",
+      "goal": "Learn to check weather and transport before going out, so rain and traffic jams do not catch you out.",
+      "steps": [
+        "Open the “Weather” app on your phone, or an official weather website",
+        "Check today’s temperature and whether it will rain",
+        "Take an umbrella if it will rain, and an extra layer if it is cold",
+        "Before travelling, check transport news for diversions or delays",
+        "Leave a little extra time so you do not need to rush"
+      ],
+      "tip": "Put the weather app where you can see it on the home screen, and make a habit of a quick look each morning.",
+      "faqQ": "Is the weather forecast accurate?",
+      "faqA": "A forecast is a guide, not a guarantee. Carry an umbrella and a jacket, just in case.",
+      "safety": "Do not download “free weather apps” from unknown sources; they may carry adverts or even scams. The weather built into your phone is enough.",
+      "keywords": "weather transport bus going out"
+    },
+    "life-3": {
+      "title": "Use maps to find your way and not get lost",
+      "level": "Next step",
+      "goal": "Learn the idea of using a maps app to see where you are and how to reach your destination.",
+      "steps": [
+        "Open the “Maps” app already on your phone",
+        "The blue dot is where you are now",
+        "Type the name of where you want to go in the search box",
+        "Choose walking or transport and look at the suggested route",
+        "Follow the directions slowly; if unsure, stop and ask someone"
+      ],
+      "tip": "Look at the route once at home before setting off, so you have a picture in mind.",
+      "faqQ": "The map shows the wrong location. What can I do?",
+      "faqA": "Go somewhere open and wait a moment; positioning usually improves. If it still fails, ask a nearby shop or passer-by.",
+      "safety": "Do not walk while staring at your phone; watch the road and traffic. Wherever you go, do not share your live location with people you do not know.",
+      "keywords": "maps directions location navigation"
+    },
+    "ai-1": {
+      "title": "What is AI chat? How to ask clearly",
+      "level": "Beginner",
+      "goal": "Understand that AI is a computer program that can answer questions and help with writing; clear questions get better answers.",
+      "steps": [
+        "First, the idea: AI is like an assistant that has read many books, but it is not a real person",
+        "Ask in a full sentence, for example “Please explain what Wi-Fi is in simple words”",
+        "Ask one thing at a time, not many things at once",
+        "If the answer is too hard, say “Explain it more simply, as if to an older person”",
+        "If you do not like the answer, ask again. That is fine"
+      ],
+      "tip": "Say what you want when you ask: simpler, shorter, or in bullet points. AI will follow.",
+      "faqQ": "Is AI always right?",
+      "faqA": "Not always. AI sometimes says wrong things, so important matters must be checked. The next lesson shows how.",
+      "safety": "Never give AI your identity card number, password, verification code or bank details. AI does not need them.",
+      "keywords": "ai artificial intelligence questions assistant"
+    },
+    "ai-2": {
+      "title": "How to check AI answers: do not accept them blindly",
+      "level": "Next step",
+      "goal": "Learn to verify AI answers, especially about health, money and government services.",
+      "steps": [
+        "For an important answer, pause first and do not act on it at once",
+        "Compare it with the official website or official app",
+        "For health questions, ask a doctor or pharmacist; do not rely on AI for diagnosis",
+        "For money questions, verify by calling the official number on the back of your bank card",
+        "If two sources disagree, trust the official one"
+      ],
+      "tip": "AI is good for helping you understand ideas. It cannot replace formal answers from a doctor, a bank or the government.",
+      "faqQ": "AI sounds very confident. Does that mean it is true?",
+      "faqA": "No. AI can sound confident even when it is wrong. That is why important things must always be verified.",
+      "safety": "If AI tells you to tap a link, give a verification code or transfer money, never do it. Those are not normal AI functions.",
+      "keywords": "ai verify answers true false"
+    },
+    "ai-3": {
+      "title": "Practise writing messages with AI, without personal details",
+      "level": "Next step",
+      "goal": "Learn to use AI to help write everyday messages, such as New Year greetings or leave requests.",
+      "steps": [
+        "Think clearly about who you are writing to and what you want to say",
+        "Tell the AI: “Help me write a simple, warm New Year greeting for my grandson”",
+        "See if it suits; if not, ask it to make it shorter or change the tone",
+        "Copy the part you like, paste it into WhatsApp and send",
+        "Read it yourself once before sending, to check no names are wrong"
+      ],
+      "tip": "Give AI a little background, such as what the person likes, and the writing will fit better.",
+      "faqQ": "Is using AI to write insincere?",
+      "faqA": "No. AI only helps organise the words; the good wishes are yours. You can add your own words too.",
+      "safety": "When giving AI a message to work on, never paste personal details such as identity card numbers, addresses or phone numbers.",
+      "keywords": "ai writing messages greetings words"
+    }
+  },
+  "software": {
+    "canva": {
+      "name": "Canva",
+      "use": "Make greeting cards, posters and photo collages",
+      "lessons": [
+        {
+          "title": "Meet Canva and make your first card",
+          "firstGoal": "Say what Canva is; the free version is enough for cards"
+        },
+        {
+          "title": "Photo collages and festival cards",
+          "firstGoal": "Upload photos into a collage template"
+        },
+        {
+          "title": "Posters and event publicity",
+          "firstGoal": "Three things on a poster: what, when, where"
+        },
+        {
+          "title": "Slides / photo albums, sharing and downloading",
+          "firstGoal": "Add pages to build a digital photo album"
+        }
+      ]
+    },
+    "doubao": {
+      "name": "豆包 (Doubao)",
+      "use": "AI assistant for questions, writing and voice",
+      "lessons": [
+        {
+          "title": "Meet the AI assistant and use it safely",
+          "firstGoal": "What AI can help with, and what it cannot replace"
+        },
+        {
+          "title": "Questions and everyday help",
+          "firstGoal": "Ask clear, specific everyday questions"
+        },
+        {
+          "title": "Writing helper",
+          "firstGoal": "State the reader, occasion and tone in your prompt"
+        },
+        {
+          "title": "Voice chat and picture features",
+          "firstGoal": "Chat with AI by voice"
+        }
+      ]
+    },
+    "capcut": {
+      "name": "剪映 CapCut (video editor)",
+      "use": "Edit short videos on your phone",
+      "lessons": [
+        {
+          "title": "Meet CapCut and make your first short video",
+          "firstGoal": "Download and open it from official channels"
+        },
+        {
+          "title": "Add captions and music",
+          "firstGoal": "Add text titles and adjust their size"
+        },
+        {
+          "title": "Transitions, stickers and rhythm",
+          "firstGoal": "Add simple transitions between clips"
+        },
+        {
+          "title": "Export, share, copyright and privacy",
+          "firstGoal": "Export and save to your photo album"
+        }
+      ]
+    },
+    "meitu": {
+      "name": "美图秀秀 (Meitu photo editor)",
+      "use": "Retouch photos, collages and text",
+      "lessons": [
+        {
+          "title": "Photo basics: light, crop and rotate",
+          "firstGoal": "Adjust brightness and contrast"
+        },
+        {
+          "title": "Beauty tools and filters in moderation",
+          "firstGoal": "Light touch-ups that keep your real look"
+        },
+        {
+          "title": "Collages and text for greeting cards",
+          "firstGoal": "Choose photos and lay out a neat collage"
+        },
+        {
+          "title": "Organising, backing up and sharing photos safely",
+          "firstGoal": "Sort photos into categories"
+        }
+      ]
+    },
+    "ganghuatong": {
+      "name": "港话通 (Hong Kong Cantonese AI)",
+      "use": "Hong Kong local AI and Cantonese input",
+      "lessons": [
+        {
+          "title": "Meet 港话通 and Cantonese input",
+          "firstGoal": "How it differs from general AI"
+        },
+        {
+          "title": "Everyday questions and verifying answers",
+          "firstGoal": "Ask everyday questions in Cantonese"
+        },
+        {
+          "title": "Write messages, greetings and simple documents",
+          "firstGoal": "State the reader, occasion and tone"
+        },
+        {
+          "title": "Privacy, anti-scam and spotting AI mistakes",
+          "firstGoal": "Which details must never be typed into AI"
+        }
+      ]
+    },
+    "deepseek": {
+      "name": "DeepSeek",
+      "use": "AI questions and writing",
+      "lessons": [
+        {
+          "title": "Meet DeepSeek and use it safely",
+          "firstGoal": "What it can help with day to day"
+        },
+        {
+          "title": "Everyday questions and verifying information",
+          "firstGoal": "Ask clear everyday questions"
+        },
+        {
+          "title": "Writing helper and prompts",
+          "firstGoal": "Write simple messages and cards"
+        },
+        {
+          "title": "Spotting AI mistakes and seeking professional help",
+          "firstGoal": "Do not blindly believe answers"
+        }
+      ]
+    },
+    "wechat": {
+      "name": "微信 (WeChat)",
+      "use": "Keep in touch and make video calls",
+      "lessons": [
+        {
+          "title": "Meet WeChat: add friends, send messages and photos",
+          "firstGoal": "Contact family without learning everything at once"
+        },
+        {
+          "title": "Voice messages and video calls",
+          "firstGoal": "Send and listen to voice messages"
+        },
+        {
+          "title": "Groups, Moments and privacy settings",
+          "firstGoal": "Join and leave groups"
+        },
+        {
+          "title": "Payment safety and anti-scam",
+          "firstGoal": "Stay in touch with family without linking a bank card"
+        }
+      ]
+    },
+    "google-photos": {
+      "name": "Google 相簿 (Google Photos)",
+      "use": "Backup, search and sharing",
+      "lessons": [
+        {
+          "title": "Meet Google Photos and the idea of backup",
+          "firstGoal": "How it differs from the phone’s own album"
+        },
+        {
+          "title": "Search photos and organise albums",
+          "firstGoal": "Search by date"
+        },
+        {
+          "title": "Share photos and albums, and privacy",
+          "firstGoal": "Share with chosen family members"
+        },
+        {
+          "title": "Storage space, deleting and restoring",
+          "firstGoal": "Check how much storage you have used"
+        }
+      ]
+    },
+    "scamshield": {
+      "name": "防骗视伏 App (Scameter, police anti-scam app)",
+      "use": "Check suspicious calls, websites and accounts",
+      "lessons": [
+        {
+          "title": "Meet and download the official app",
+          "firstGoal": "The police’s official anti-scam tool"
+        },
+        {
+          "title": "Check a suspicious phone number",
+          "firstGoal": "Hang up first and do not call back"
+        },
+        {
+          "title": "Check suspicious websites, emails and payee accounts",
+          "firstGoal": "Do not tap suspicious links"
+        },
+        {
+          "title": "Report and get help",
+          "firstGoal": "Report suspicious details in the app"
+        }
+      ]
+    },
+    "youtube": {
+      "name": "YouTube",
+      "use": "Watch, search and subscribe",
+      "lessons": [
+        {
+          "title": "Meet YouTube, search and watch",
+          "firstGoal": "You can watch without logging in"
+        },
+        {
+          "title": "Subscriptions, playlists and notifications",
+          "firstGoal": "Subscribe and unsubscribe"
+        },
+        {
+          "title": "Spot adverts and scams, protect your privacy",
+          "firstGoal": "Tell adverts apart from scams"
+        },
+        {
+          "title": "Upload your own video: first steps",
+          "firstGoal": "Choose private or unlisted"
+        }
+      ]
+    },
+    "gov-apps": {
+      "name": "智方便 (iAM Smart) and 醫健通 (eHealth)",
+      "use": "Government services in practice",
+      "lessons": [
+        {
+          "title": "Meet 智方便 (iAM Smart) and the idea of registering",
+          "firstGoal": "The government’s one-stop platform"
+        },
+        {
+          "title": "Logging in to government services with 智方便 (iAM Smart): the idea",
+          "firstGoal": "The basic login flow"
+        },
+        {
+          "title": "Seeing appointments and health records in 醫健通 (eHealth): the idea",
+          "firstGoal": "The electronic health record system"
+        },
+        {
+          "title": "Safety rules and getting help: beware fake text messages",
+          "firstGoal": "How fake text messages work"
+        }
+      ]
+    },
+    "payment": {
+      "name": "八達通 (Octopus) and AlipayHK",
+      "use": "Check balance, top up, prevent misuse",
+      "lessons": [
+        {
+          "title": "Meet the 八達通 (Octopus) app and AlipayHK",
+          "firstGoal": "What each is mainly for"
+        },
+        {
+          "title": "Check balance and transaction records",
+          "firstGoal": "Find where the balance is shown"
+        },
+        {
+          "title": "Ways to top up and limits: the idea",
+          "firstGoal": "Common top-up routes in outline"
+        },
+        {
+          "title": "Prevent misuse and scams, and lost-card steps",
+          "firstGoal": "Basic ways to protect your account"
+        }
+      ]
+    },
+    "jimeng": {
+      "name": "即梦 AI (Jimeng AI image generator)",
+      "use": "AI drawing",
+      "lessons": [
+        {
+          "title": "Meet AI drawing and writing prompts",
+          "firstGoal": "How AI drawing works"
+        },
+        {
+          "title": "Generate cards and scenery, and choose pictures",
+          "firstGoal": "Generate pictures that fit your purpose"
+        },
+        {
+          "title": "Edit pictures and styles; spot fake AI images",
+          "firstGoal": "Change the prompt to adjust the style"
+        },
+        {
+          "title": "Copyright and portraits: share with confidence",
+          "firstGoal": "Which pictures should not be generated"
+        }
+      ]
+    },
+    "zoom": {
+      "name": "Zoom 视频会议 (Zoom video meetings)",
+      "use": "Join, mute and camera",
+      "lessons": [
+        {
+          "title": "Meet Zoom and join a meeting",
+          "firstGoal": "When you might use it"
+        },
+        {
+          "title": "Mute, camera, volume and renaming",
+          "firstGoal": "Turn mute on and off"
+        },
+        {
+          "title": "Screen sharing and chat etiquette",
+          "firstGoal": "Share your screen with everyone"
+        },
+        {
+          "title": "Beware fake meeting-link scams",
+          "firstGoal": "Spot suspicious links"
+        }
+      ]
+    }
+  },
+  "softwareBatches": {
+    "1": "Batch 1",
+    "2": "Batch 2",
+    "3": "Batch 3",
+    "all": "All 14"
+  },
+  "lifeTopics": {
+    "scam-drill": {
+      "name": "Anti-scam practice drills",
+      "desc": "Fake text messages, AI fake voices, investment scams, 防騙視伏App (Scameter)"
+    },
+    "health-tech": {
+      "name": "Health technology",
+      "desc": "HA Go, fitness bands, records, medicine reminders"
+    },
+    "transport": {
+      "name": "Getting around",
+      "desc": "Google Maps, buses, MTR, taxi apps"
+    },
+    "password-security": {
+      "name": "Passwords and account security",
+      "desc": "Good passwords, two-factor authentication, never share, what to do if lost"
+    },
+    "accessibility": {
+      "name": "Accessibility features",
+      "desc": "Voice input, magnification, captions, hearing support"
+    },
+    "online-shopping": {
+      "name": "Online shopping and food delivery safety",
+      "desc": "Safe shopping, delivery, payment and returns"
+    },
+    "cloud-backup": {
+      "name": "Cloud backup",
+      "desc": "Back up photos and files; no fear of losing them when changing phones"
+    },
+    "media-entertainment": {
+      "name": "Video and music entertainment",
+      "desc": "Watching, listening, subscriptions and copyright manners"
+    },
+    "ai-creation-advanced": {
+      "name": "AI creation: next step",
+      "desc": "AI writing, image making, telling real from fake"
+    },
+    "smart-home": {
+      "name": "Smart home for beginners",
+      "desc": "Smart lights, plugs and voice control basics"
+    },
+    "bigdata-privacy": {
+      "name": "Big data and privacy",
+      "desc": "Big data ideas, privacy settings, protecting personal data"
+    }
+  },
+  "resources": {
+    "student": [
+      {
+        "name": "友智識樂齡IT易學站 (Smart Silver IT learning site)",
+        "org": "數字政策辦公室 (Digital Policy Office)",
+        "desc": "Older adults learn digital technology online"
+      },
+      {
+        "name": "智方便 (iAM Smart)",
+        "org": "數字政策辦公室 (Digital Policy Office)",
+        "desc": "One-stop login to government services"
+      },
+      {
+        "name": "醫健通 (eHealth)",
+        "org": "醫務衞生局 (Health Bureau)",
+        "desc": "Electronic health records"
+      },
+      {
+        "name": "守網者／防騙視伏器 (CyberDefender / Scameter)",
+        "org": "香港警務處 (Hong Kong Police Force)",
+        "desc": "Check suspicious calls, websites and accounts"
+      }
+    ],
+    "teacher": [
+      {
+        "name": "中大賽馬會老年學研究所 (CUHK Jockey Club Institute of Ageing)",
+        "org": "香港中文大學 (The Chinese University of Hong Kong)",
+        "desc": "Advanced digital training courses for older adults"
+      },
+      {
+        "name": "理大樂齡與家庭研究中心 (PolyU Research Centre for Gerontology and Family Studies)",
+        "org": "香港理工大學 (The Hong Kong Polytechnic University)",
+        "desc": "智齡新程 (free digital courses for older adults)"
+      },
+      {
+        "name": "友智識數碼共融 (Smart Silver digital inclusion)",
+        "org": "數字政策辦公室 (Digital Policy Office)",
+        "desc": "Community support points and training programmes"
+      },
+      {
+        "name": "守網者防騙教材 (CyberDefender anti-scam teaching materials)",
+        "org": "香港警務處 (Hong Kong Police Force)",
+        "desc": "Anti-scam teaching reference"
+      }
+    ],
+    "labels": {
+      "officialSite": " (official website)",
+      "verified": "Verified: 2026-12-23",
+      "studentHeading": "For learners",
+      "teacherHeading": "For tutors",
+      "heading": "Reference websites (official)",
+      "note": "Tapping a link leaves this site for an official website. Last verified: 23 December 2026."
+    }
+  },
+  "daily": [
+    {
+      "task": "Check your phone battery and charging cable",
+      "scamQuestion": "A “bank” text tells you to tap a link and enter your password. What should you do? Answer: do not tap it; call the official number on the back of your bank card to verify."
+    },
+    {
+      "task": "Send one photo to family on WhatsApp",
+      "scamQuestion": "A stranger says you won a prize but must pay a fee first. What is it? Answer: a scam. Do not pay."
+    },
+    {
+      "task": "Enlarge your phone text until it is comfortable",
+      "scamQuestion": "Someone claiming to be staff asks for your verification code. Give it? Answer: never give it to anyone."
+    },
+    {
+      "task": "Take a photo and find it again in your album",
+      "scamQuestion": "An AI fake voice pretends to be family urgently needing money. First step? Answer: hang up and call your family member’s original number to verify."
+    },
+    {
+      "task": "Check the weather once before going out",
+      "scamQuestion": "An investment promises high returns with zero risk. Believable? Answer: no, it is a common scam."
+    },
+    {
+      "task": "Tidy your phone home screen, keep the apps you use",
+      "scamQuestion": "How do you check a suspicious link? Answer: use 防騙視伏器 (Scameter) to check the website or number."
+    },
+    {
+      "task": "Have a five-minute video call with family",
+      "scamQuestion": "First step if your phone is lost? Answer: borrow a phone to call yourself, and notify your bank and telecom provider."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does this website charge? Do I need to log in?",
+      "a": "It is completely free, no login is needed, and no personal data is collected. Progress is stored only on your device.",
+      "keywords": "free login charge cost"
+    },
+    {
+      "q": "What if I forget my password?",
+      "a": "Never tell anyone your password. Use the official app’s “Forgot password” function, or ask staff in person at a community support point.",
+      "keywords": "password forgot"
+    },
+    {
+      "q": "Someone calls claiming to be the bank and asks for a verification code. What should I do?",
+      "a": "Hang up at once and do not give the code. Call the official number on the back of your bank card yourself to verify.",
+      "keywords": "bank verification code scam"
+    },
+    {
+      "q": "The text is too small. How do I enlarge it?",
+      "a": "Tap “Text size” at the top of the page and choose “Extra large”, or turn on “Simple mode”. Your phone can also enlarge text in Settings; the lesson “Make phone text bigger” shows how.",
+      "keywords": "font text size cannot read"
+    },
+    {
+      "q": "How do I print a large-print step card?",
+      "a": "On a lesson page, tap “Print large-print step card”, then use your browser’s print function. You can also choose a lesson to print in the family section.",
+      "keywords": "print step card"
+    },
+    {
+      "q": "How do I download the teaching materials?",
+      "a": "Go to the “Downloads” page. Learners choose notes PDFs and slide PDFs; tutors choose manuals and PPTX files. All free, no login needed.",
+      "keywords": "download materials pdf"
+    },
+    {
+      "q": "Can I learn without a smartphone?",
+      "a": "You can first read the lesson ideas and print step cards. Community support points and elderly centres usually have devices for practice; see the “Support points” page for nearby places.",
+      "keywords": "no phone device"
+    },
+    {
+      "q": "How do I enrol in a class?",
+      "a": "The enrolment system is being prepared. For free community courses, use the official links on the “Free courses” page; never tap links sent by strangers.",
+      "keywords": "enrol course sign up"
+    },
+    {
+      "q": "Can AI be trusted?",
+      "a": "Do not accept it blindly. Answers about health, money and government services must be verified on official websites or with professionals.",
+      "keywords": "ai verify trust"
+    },
+    {
+      "q": "Caring for family is exhausting. What support is there?",
+      "a": "Call the Carer Support Hotline 182 183. Social workers answer 24 hours, free of charge. In an emergency, call 999.",
+      "keywords": "carer tired support"
+    }
+  ],
+  "scam": {
+    "title": "Stop. Think.",
+    "intro": "If a suspicious call, text or message arrives, you do not need to reply at once. Stop first, answer the three questions below, then decide what to do.",
+    "goldenRule": "Remember: never give your verification code or password to anyone, including someone claiming to be the bank, the government or family.",
+    "quiz": {
+      "heading": "Three-step check",
+      "q1": "1. Who contacted you?",
+      "q1Options": [
+        "Someone I don’t know / a new number",
+        "Claims to be the bank / government",
+        "Claims to be family",
+        "Someone I know, on their old number"
+      ],
+      "q2": "2. What do they want you to do?",
+      "q2Options": [
+        "Give a verification code / password",
+        "Tap a link / download an app",
+        "Transfer money / buy something",
+        "Just chat"
+      ],
+      "q3": "3. Are they rushing you to act at once?",
+      "q3Options": [
+        "Yes, very urgent",
+        "No, not urgent"
+      ],
+      "submit": "See the advice"
+    },
+    "alerts": {
+      "heading": "⚠ Latest scam tactics",
+      "source": "Summarised from the Hong Kong Police Force “守網者” (CyberDefender) public anti-scam information, compiled on 24 December 2026. Tactics change, so follow the latest official announcements. If you suspect you have been scammed, call the Anti-Scam Helpline 18222, or go to a police station for help.",
+      "methodLabel": "How it works:",
+      "actionLabel": "What to do:",
+      "items": [
+        {
+          "title": "⚠ Fake bank text messages",
+          "method": "A text says your account is abnormal or points are expiring, with a link asking you to log in.",
+          "action": "Do not tap the link and do not enter your password or verification code. Call the official number on the back of your bank card yourself, or verify in person at a branch."
+        },
+        {
+          "title": "⚠ AI face-swap / fake voices imitating family",
+          "method": "A video or voice call imitates your children or grandchildren, saying something has happened and money is urgently needed. Face and voice look and sound real.",
+          "action": "Hang up and call your family member’s original number to verify. Agree a secret word with family and ask for it even in an emergency."
+        },
+        {
+          "title": "⚠ Investment scams",
+          "method": "Someone met online introduces “guaranteed high returns”, asks you to download an app and put money in, and even shows fake early returns.",
+          "action": "No investment is guaranteed. Do not put money in. Talk to family, or ask at your bank first."
+        },
+        {
+          "title": "⚠ Fake customer-service refunds",
+          "method": "Someone claiming to be telecom, online-shopping or payment-platform staff says you accidentally started a paid service, and wants your verification code or remote control of your phone to “cancel” it.",
+          "action": "Real customer service never asks for verification codes. Never let anyone remotely control your phone. Hang up, then call the official hotline yourself."
+        },
+        {
+          "title": "⚠ Fake government / courier parcels",
+          "method": "A text says a parcel is held at customs or a fee is due, or someone claiming to be a government department says you are involved in a case and must transfer money to a “safe account”.",
+          "action": "The government and couriers do not charge fees through text-message links, and there is no such thing as a “safe account”. Do not tap the link; check on the official website."
+        },
+        {
+          "title": "⚠ Online shopping / paid “order-brushing” jobs",
+          "method": "You are asked to pay for goods first to “brush orders” and earn commission. You pay more and more, and in the end cannot withdraw anything.",
+          "action": "Never take a “job” where you must pay first to earn. Do not download apps of unknown origin."
+        }
+      ],
+      "officialLink": "See the latest announcements on the official 守網者 (CyberDefender) website"
+    },
+    "common": {
+      "heading": "Common scams and how to respond",
+      "responseLabel": "Response:",
+      "items": [
+        {
+          "title": "Fake bank text messages",
+          "desc": "A text says there is a problem with your account and asks you to tap a link to log in.",
+          "response": "Do not tap the link. Call the official number on the back of your bank card yourself to verify, or ask in person at a branch."
+        },
+        {
+          "title": "Fake family requests for help",
+          "desc": "A new number says “I’m your son/daughter, my phone is broken and I urgently need money”.",
+          "response": "Do not transfer money at once. Call your family member’s old number, or ask a question only family would know, to verify."
+        },
+        {
+          "title": "Investment scams",
+          "desc": "Someone met online introduces a “guaranteed” investment and asks you to download an app and put money in.",
+          "response": "No investment is guaranteed. Do not put money in. Talk to family, or ask at your bank first."
+        }
+      ],
+      "lessonLink": "Learn the lesson “Three anti-scam moves”"
+    }
+  },
+  "sections": {
+    "home": {
+      "eyebrow": "Lo Yau Gei Digital Academy · Free lessons",
+      "heroCalm": "One thing a day is enough. You do not need to learn it all at once.",
+      "heroDesc": "Large text and slow steps to learn phones, government services, anti-scam skills and staying in touch with family. If something is hard, that is fine: repeat any lesson, nobody will rush you.",
+      "learnerCard": "🎓 I am a learner",
+      "learnerCardDesc": "Notes PDFs and slide PDFs, large text, learn slowly",
+      "teacherCard": "🧑‍🏫 I am a tutor / volunteer",
+      "teacherCardDesc": "Tutor zone: lesson plans, class tools, statistics",
+      "startLesson": "📚 Start a lesson",
+      "scamCheck": "🛡 Anti-scam check: stop and think",
+      "myProgress": "⭐ See how much I have learned",
+      "softwareDownloads": "📥 Software course downloads (14 apps · 56 lessons)",
+      "progressTemplate": "You have finished {done} / {total} lessons ({pct}%)",
+      "myLearning": "My learning",
+      "whatsappShare": "💬 Share with family on WhatsApp",
+      "todayEyebrow": "✦ Today",
+      "todayTitle": "Learn one thing today",
+      "todayDesc": "No need to wonder what to learn: just do today’s small step once. Weather is at the top of the page and the anti-scam reminder is below.",
+      "dailyStep": "One small step a day",
+      "dailyDesc": "Teacher Lok Lok is with you. One thing today is enough.",
+      "readDaily": "🔊 Read today’s task aloud (Cantonese)",
+      "stopReading": "Stop reading",
+      "todayLesson": "Suggested lesson for today",
+      "dailyTaskLabel": "Today’s small task: ",
+      "dailyScamLabel": "Anti-scam question: ",
+      "roadmapTemplate": "Beginner (phone basics, anti-scam) → Next step (government services, everyday convenience) → Creating (Canva, CapCut, AI). You have finished {done} / {total} lessons ({pct}%). Badge: {badge}",
+      "badges": {
+        "graduate": "🏆 Graduation badge",
+        "advanced": "🥈 Next-step badge",
+        "beginner": "🥉 Beginner badge",
+        "none": "Finish 3 lessons for the beginner badge"
+      },
+      "scamAlertTitle": "⚠ Latest scam tactics",
+      "scamAlertLead": "Teacher Lok Lok reminds you: stop, think, verify first.",
+      "scamAlertDesc": "Fake bank text messages, AI face-swaps imitating family, fake customer-service refunds… tactics change daily. Remember: don’t tap links, don’t give verification codes, call the official number to verify.",
+      "scamAlertLink": "See scam alerts and the three-step check",
+      "coursesEyebrow": "✦ Courses",
+      "coursesTitle": "What would you like to learn? Tap one to start",
+      "coursesSub": "Six categories, 3 lessons each, about 5 to 10 minutes per lesson.",
+      "softwareTitle": "Software course downloads: 14 apps · 56 lessons",
+      "softwareDesc": "Canva, 豆包 (Doubao), 剪映 (CapCut), 美圖秀秀 (Meitu), 港話通, 微信 (WeChat), Zoom and more, 4 lessons per app. Each lesson has notes PDF, slide PPTX and slide PDF, free to download.",
+      "softwareLink": "See the 56-lesson catalogue",
+      "roadmapTitle": "Learning roadmap and badges",
+      "certNameLabel": "Name on certificate (type it yourself, may leave blank, never uploaded):",
+      "certWall": "Certificate wall",
+      "certWallDesc": "Finish the lessons and Teacher Lok Lok celebrates with you.",
+      "certGenerate": "Generate graduation certificate image (PNG)",
+      "certPrint": "Print graduation certificate",
+      "certNote": "Finish all lessons (the learning roadmap) before generating the certificate image. Your name is drawn only on your device and is never uploaded.",
+      "certDownload": "📥 Download certificate image PNG",
+      "certTitle": "Lo Yau Gei Digital Academy Graduation Certificate",
+      "certDoneTemplate": "Finished {done} / {total} lessons ({pct}%)",
+      "certFooter": "Learn slowly, no need to be afraid. Date: {date}",
+      "certDefaultName": "Learner",
+      "worksTitle": "Learner showcase (being prepared)",
+      "worksDesc": "The works below are samples, not real learner submissions. Real submissions are being prepared and will open only with review in place, to protect everyone’s privacy. No real uploads are accepted yet.",
+      "works": [
+        {
+          "title": "Sample: Canva greeting card",
+          "desc": "A learner made a birthday card for a grandson in Canva (sample artwork, no real faces)."
+        },
+        {
+          "title": "Sample: CapCut short video",
+          "desc": "Family photos edited into a 30-second video with large captions for family to watch."
+        },
+        {
+          "title": "Sample: AI old-photo restoration",
+          "desc": "Think carefully about privacy before restoring old photos; never upload sensitive photos such as identity cards."
+        }
+      ],
+      "worksGuide": "Submission guide (being prepared): submit only your own work, with no other people’s faces or personal details, and no screenshots of passwords. The method and review arrangements will be announced when it opens.",
+      "a11yTitle": "Accessibility and offline",
+      "contrast": "High contrast mode",
+      "reduceMotion": "Reduce animation",
+      "addHome": "Add to home screen (view offline)",
+      "a11yDesc": "Accessibility check: large text, large buttons (at least 56px), high contrast, simple mode, keyboard focus and reduced animation are provided; lesson pages have voice search (shown only if your device supports it); reading aloud highlights each block. We will adjust further after real-device trials.",
+      "contrastReportTitle": "Colour-blind friendly and contrast check report",
+      "contrastReportDesc": "Status never relies on colour alone: finished items have “✓” and words, warnings have “⚠” and large headings, and closed items have text labels, so red-green colour blindness is not a barrier. Below are the contrast ratios of the main text/background pairs (WCAG formula; 4.5:1 or above passes AA for normal text):",
+      "installAlert": "Please use your browser menu’s “Add to Home Screen”. The offline version caches the lesson pages.",
+      "ttsUnsupported": "This device does not support reading aloud.",
+      "ttsNoCantonese": "No Cantonese voice on this device; the default voice will be used and may not be Cantonese."
+    },
+    "courses": {
+      "backHome": "← Back to home",
+      "title": "All lessons",
+      "sub": "Tap a lesson to start; the steps are written out one by one.",
+      "voiceSearch": "🎤 Voice search",
+      "emptyTitle": "That lesson was not found. No problem.",
+      "emptyDesc": "Try searching with the words below, or tap “All” to see every lesson.",
+      "suggestions": [
+        "scam",
+        "video",
+        "iAM Smart",
+        "WhatsApp"
+      ],
+      "allChip": "All",
+      "searchResults": "Search results",
+      "countTemplate": "{count} lessons in total. Tap one to start.",
+      "lessonsUnit": "lessons",
+      "minutesTemplate": "About {mins} minutes",
+      "doneMark": "✓ Finished",
+      "levelNames": {
+        "入門": "Beginner",
+        "進階": "Next step",
+        "挑戰": "Challenge"
+      },
+      "tapToLearn": "Tap to learn →"
+    },
+    "lesson": {
+      "backList": "← Back to lesson list",
+      "goalLabel": "Learning goal: ",
+      "stepsHeading": "Follow step by step",
+      "tipLabel": "💡 Tip",
+      "faqHeading": "Common questions",
+      "faqQLabel": "Q: ",
+      "faqALabel": "A: ",
+      "safetyLabel": "🛡 Safety reminder",
+      "followMode": "👣 Follow-along mode (one large block at a time)",
+      "readAloud": "🔊 Read the whole lesson aloud (Cantonese, highlighted)",
+      "stopReading": "Stop reading",
+      "markDone": "Finish this lesson",
+      "doneUndo": "✓ Finished (tap again to undo)",
+      "favourite": "☆ Save this lesson",
+      "favourited": "⭐ Saved",
+      "printCard": "Print large-print step card",
+      "whatsappShare": "💬 Share this lesson on WhatsApp",
+      "printCardTitle": "Lo Yau Gei Digital Academy · Large-print step card",
+      "printSafetyLabel": "Safety reminder: ",
+      "printGoldenRule": "Remember: never give your verification code or password to anyone.",
+      "printReadyTemplate": "Your print card is ready: “{title}”. Use your browser’s print function (“Print” in the menu, or Ctrl+P / ⌘P on a keyboard). The printed version is large-print and simple, with only the steps and safety reminder."
+    },
+    "downloads": {
+      "backHome": "← Back to home",
+      "title": "Resource library downloads",
+      "learnerCard": "🎓 I am a learner",
+      "learnerCardDesc": "Notes PDFs and slide PDFs",
+      "teacherCard": "🧑‍🏫 I am a tutor / volunteer",
+      "teacherCardDesc": "Tutor manuals, companion packs, slide PPTX",
+      "studentNote": "Learner library: choose an app and download its 4 lessons. Materials may be used free for community teaching; please do not adapt them for commercial sale (provisional licence). Everything is public and free, no login needed.",
+      "studentNoteShort": "Learner library: notes PDFs and slide PDFs, large text and large buttons. Materials may be used free for community teaching; please do not adapt them for commercial sale (provisional licence).",
+      "teacherNote": "Tutor library: tutor manuals, volunteer companion packs, slide PPTX (editable), with assessment forms and certificate templates inside the manuals. Materials may be used free for community teaching; please do not adapt them for commercial sale (provisional licence).",
+      "summary": "14 apps, 4 lessons each, 56 lessons in total. Every lesson’s materials are ready: notes PDF, slide PPTX, slide PDF.",
+      "howTitle": "How to download?",
+      "howDesc": "Tap the button below to download all 56 lessons at once, or download one app’s 4 lessons under that app. Files are zip archives; after downloading, tap to open and read the notes and slides inside.",
+      "downloadAll": "📥 Download all 56 lessons (zip)",
+      "lifeTitle": "Everyday-topic materials: 11 topics · 44 lessons",
+      "lifeStudentNote": "Learner pack: notes PDF + slide PDF. 4 lessons per topic, free to download, no login needed.",
+      "lifeTeacherNote": "Tutor pack: tutor manual + volunteer companion pack + slide PPTX. 4 lessons per topic, free to download, no login needed.",
+      "lifeReleaseNote": "Download links point to materials Release v2.0. They will work once v2.0 is officially published; if you see “file not found”, it has not been uploaded yet, so please try again later and do not download from other websites.",
+      "lifeAllTitle": "All everyday topics (11 topics · 44 lessons)",
+      "lifeAllDescTemplate": "Download all everyday topics in the {pack} at once.",
+      "studentPack": "learner pack",
+      "teacherPack": "tutor pack",
+      "lessonsUnit": "lessons",
+      "lifeAllDownloadTemplate": "📥 Download all 44 lessons, {pack} (zip)",
+      "lifeDownloadTemplate": "📥 Download “{name}” {pack} (zip)",
+      "statsTitle": "Material download counts (anonymous statistics)",
+      "statsDesc": "Numbers come from public GitHub Release data and are only total file download counts. This site collects no personal data, has no login and no tracking.",
+      "statsLoading": "Public numbers load automatically on this page…",
+      "statsReload": "Reload download counts",
+      "softwareTitle": "Software course materials: 14 apps · 56 lessons",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "showingTemplate": "Now showing {shown} / 14 apps · {lessons} lessons (56 in total)",
+      "materialsReady": "Materials ready",
+      "notesPdf": "Notes PDF",
+      "slidePptx": "Slide PPTX",
+      "slidePdf": "Slide PDF",
+      "lessonHeadingTemplate": "Lesson {n}: {title}",
+      "firstGoalLabel": "First learning goal: ",
+      "downloadSoftwareTemplate": "📥 Download “{name}” 4 lessons (zip)",
+      "emptyTitle": "That app was not found. No problem.",
+      "emptyDesc": "Try typing an app name, such as Canva, Doubao or WeChat, or tap below to see them all.",
+      "showAll": "See all 14 apps"
+    },
+    "teacher": {
+      "backHome": "← Back to home",
+      "title": "Tutor zone",
+      "intro": "For tutors, volunteers and community centre staff: lesson plans, class tools and download statistics on one page. This page uses regular text size and density; the learner version keeps large text and large buttons. Everything is free, no login, and no personal data is collected.",
+      "plansTitle": "📚 Lesson plan overview",
+      "plansDesc": "25 units, 100 lessons: 14 apps × 4 lessons (56) + 11 everyday topics × 4 lessons (44, including big data and privacy). Each unit has a tutor manual (lesson plan, timing, common sticking points, assessment form) and a volunteer companion pack (one-to-one step cards, safety red lines).",
+      "plansLink": "Go to the tutor library to download",
+      "catalogueLink": "See the learner lesson catalogue",
+      "toolsTitle": "🧰 Class tools",
+      "toolsDesc": "QR posters (for community centres), volunteer training pack (4 beginner lessons) and a one-page partnership sheet are in the promotion and training pack.",
+      "toolsDownload": "Download promotion and training pack (zip)",
+      "familyLink": "Family learning together / print step cards",
+      "statsTitle": "📊 Download statistics (anonymous)",
+      "statsDesc": "Total downloads from public GitHub Releases. No personal data, no tracking.",
+      "statsLoading": "Loads automatically on this page…",
+      "statsReload": "Reload",
+      "freeTitle": "🗓 Free courses and partnership",
+      "freeDesc": "Free course information for older adults from universities and the 友智識 (Smart Silver) programme, plus partnership enquiry organisation (being prepared, no backend receiving yet).",
+      "freeLink": "Community free course information",
+      "joinLink": "Enrolment / partnership enquiries",
+      "districtTitle": "📍 Choosing where to run classes",
+      "districtDesc": "Population aged 65 or above by district, elderly centres and support-point search are on the daily information and support points pages.",
+      "districtGovLink": "Daily information (population / centres)",
+      "districtSupportLink": "友智識 (Smart Silver) support points",
+      "safetyTitle": "🛡 Teaching safety red lines",
+      "safetyDesc": "Never type a learner’s password or verification code for them, and never touch a learner’s accounts or money. For official services, teach only the ideas and official steps. Mention the latest scam tactics at the start of every lesson.",
+      "safetyLink": "Anti-scam zone materials"
+    },
+    "mine": {
+      "backHome": "← Back to home",
+      "title": "My learning",
+      "intro": "Progress and saved lessons are stored only in your browser. No login needed, and they stay after refreshing.",
+      "progress": "Completion progress",
+      "todayLesson": "Suggested lesson for today",
+      "recent": "Recently learned",
+      "favourites": "My saved lessons",
+      "progressTemplate": "Finished {done} / {total} lessons ({pct}%)",
+      "allDone": "🎉 All lessons finished. Well done!",
+      "allDoneHome": "🎉 You have finished all {total} lessons. Well done! Come back and review any time.",
+      "recentEmpty": "No lessons yet. Go to the home page and choose one to start.",
+      "favEmpty": "Nothing saved yet. Tap “Save this lesson” inside a lesson and it will appear here."
+    },
+    "community": {
+      "backHome": "← Back to home",
+      "title": "Community support: learn with someone beside you",
+      "intro": "Besides learning here on your own, Hong Kong communities offer free support for older adults to learn and ask questions face to face.",
+      "programmeTitle": "「友智識」長者數碼共融計劃 (Smart Silver digital inclusion programme for older adults)",
+      "programmeDesc": "A government digital inclusion programme helping older adults learn and use digital technology and join digital life.",
+      "programmeNote": "Programme details, activities and the latest arrangements follow the official website.",
+      "stationTitle": "「樂齡 IT 易學站」 (Smart Silver IT learning stations)",
+      "stationDesc": "For older adults aged 60 or above, offering digital training and technical support at community support points, where you can ask questions in person.",
+      "stationNote": "Support point locations and opening hours change from time to time. Check the official website for the latest information; do not rely on old leaflets.",
+      "whereTitle": "Where to check the latest support points?",
+      "whereDesc": "Please see the official website for the latest support points and activities:",
+      "officialLink": "友智識 (Smart Silver) digital inclusion programme (official website) ↗",
+      "tip": "Before you go, bring your phone and write down the questions you want to ask, so you do not forget."
+    },
+    "supportPoints": {
+      "backHome": "← Back to home",
+      "title": "Find a nearby 友智識 (Smart Silver) support point",
+      "intro": "Data source: Digital Policy Office open data on DATA.GOV.HK, snapshot dated 23 December 2026, 40 support points in total. Location is calculated only on your device and never uploaded; a manually chosen district is never overridden by automatic location.",
+      "locateButton": "📍 Sort by my location, nearest first (not uploaded)"
+    },
+    "freeCourses": {
+      "backHome": "← Back to home",
+      "title": "Community free course information",
+      "intro": "Free digital courses for older adults from universities and the government 友智識 (Smart Silver) programme. Information last updated 23 December 2026 and follows the organisers’ official announcements. Courses past their deadline are marked “Closed”; please watch for the next round.",
+      "warningLabel": "Beware of fakes: ",
+      "warning": "Free courses never charge a fee to guarantee a place. Enrol through the official links below. Never tap links sent by strangers, and never give your verification code to anyone."
+    },
+    "family": {
+      "backHome": "← Back to home",
+      "title": "Family / volunteer learning-together zone",
+      "intro": "When helping an older adult learn technology, patience matters most. These tips help you teach with ease and help them learn with confidence.",
+      "cards": [
+        {
+          "title": "Teach slowly, one thing at a time",
+          "desc": "Teach one thing at a time and let them try after you explain. Do not explain the whole process at once."
+        },
+        {
+          "title": "Let the older adult tap themselves",
+          "desc": "You talk, they tap. Tapping it themselves is how they remember; if you tap for them, they still will not know next time."
+        },
+        {
+          "title": "Never type passwords for them",
+          "desc": "Passwords and verification codes are always typed by the older adult themselves. This protects them and teaches anti-scam habits."
+        }
+      ],
+      "tipsTitle": "Learning-together tips",
+      "tips": [
+        "Learn when the older adult is alert; 15 to 20 minutes each time is enough, and stop when tired.",
+        "Use familiar examples, such as practising sending a grandchild’s photo. They learn much faster.",
+        "Praise often and never laugh at wrong taps. A wrong tap will not break the phone; say so clearly and they will dare to try.",
+        "After teaching, write the steps down and stick them on the fridge, or print the large-print step card below for them to follow.",
+        "Practise anti-scam together: when a suspicious message arrives, call family first to verify, until it becomes a habit."
+      ],
+      "printTitle": "Print large-print step cards",
+      "printDesc": "Choose a lesson and print it as a large-print step card to stick somewhere visible at home, so the older adult can follow it alone.",
+      "printButton": "Prepare print card",
+      "qrTitle": "Family QR: share learning progress",
+      "qrDesc": "Tap the button below to generate a QR code locally on your device. The QR contains only a progress summary (lessons finished, percentage, date), with no name, no phone number and no password, and is never uploaded to any server. Family can scan it with a phone camera to see the summary text.",
+      "qrButton": "Generate progress QR code",
+      "carerTitle": "Carer Support Hotline 182 183 (24 hours)",
+      "carerDesc": "If caring for an older adult leaves you tired and under pressure, you do not have to carry it alone. The Social Welfare Department’s Carer Support Hotline 182 183 is answered by professional social workers 24 hours a day, free of charge, offering immediate support, counselling, respite matching and referrals. People with hearing or speech impairments can use WhatsApp “摯安 Zone” 5322 2183. In an emergency, call 999.",
+      "carerButton": "📞 Call 182 183",
+      "carerSource": "Source: Social Welfare Department service brief (November 2025) and the DATA.GOV.HK dataset “Carer Support Hotline 182 183”, verified 2026-12-23. Official announcements prevail."
+    },
+    "gov": {
+      "backHome": "← Back to home",
+      "title": "Daily information (government open data)",
+      "intro": "Information comes from the DATA.GOV.HK government open data platform and official organisations. Each item states its source, date and whether it is live or a snapshot. Please verify again before going; do not rely on old information.",
+      "mtrTitle": "🚇 MTR next train (live)",
+      "mtrLineLabel": "Choose a line",
+      "mtrStationLabel": "Choose a station",
+      "mtrButton": "Check next train",
+      "mtrSource": "Source: MTR real-time train service information (DATA.GOV.HK), live data. If nothing is found, a message is shown; please use the official MTR app or station displays instead.",
+      "busTitle": "🚌 KMB / Long Win bus arrivals (live)",
+      "busRouteLabel": "Bus route (for example 1, 68X, 968)",
+      "busRoutePlaceholder": "Type the route number",
+      "busButton": "Check bus arrivals",
+      "busSource": "Source: Transport Department / KMB real-time arrival data (DATA.GOV.HK), live data, covering KMB and Long Win only. Citybus arrivals are not connected yet; please use the official Citybus app. Times are estimates and traffic may affect them.",
+      "centreTitle": "🏠 Find an elderly centre (snapshot)",
+      "centreSearchPlaceholder": "Type a district or centre name, for example Sha Tin, Kwun Tong",
+      "centreSource": "Source: Social Welfare Department lists of District Elderly Community Centres (41) and Neighbourhood Elderly Centres (174), DATA.GOV.HK, snapshot 2026-12-23. The official dataset was last updated 2023-06-21, so addresses and phone numbers may have changed; please call to verify before going.",
+      "sportsTitle": "🏃 LCSD sports centres and libraries",
+      "sportsSearchPlaceholder": "Type a district or sports centre name, for example Sha Tin, Kowloon City",
+      "libraryLabel": "Public libraries: ",
+      "libraryDesc": "Branch addresses and opening hours follow the Hong Kong Public Libraries official website (rest days differ by branch).",
+      "libraryLink": "Library opening hours (official website) ↗",
+      "sportsSource": "Sports centre source: Leisure and Cultural Services Department sports centre location data (DATA.GOV.HK), snapshot 2026-12-23. The official dataset was last updated 2021-07-02, so opening hours and phone numbers may have changed; please verify. Library link verified 2026-12-23.",
+      "holidayTitle": "📅 Public holidays (snapshot)",
+      "holidaySource": "Source: 1823 Hong Kong public holiday data (DATA.GOV.HK), snapshot 2026-12-23, covering 2026 to 2027. Avoid holidays when arranging classes; the Government Gazette prevails for the latest announcements.",
+      "carerTitle": "📞 Carer Support Hotline 182 183",
+      "carerDesc": "Professional social workers answer 24 hours a day, free of charge. WhatsApp “摯安 Zone” 5322 2183 (for people with hearing or speech impairments). In an emergency, call 999.",
+      "carerButton": "📞 Call 182 183",
+      "carerSource": "Source: Social Welfare Department (November 2025 service brief), verified 2026-12-23.",
+      "teacherPopTitle": "For tutors: older population by district (choosing class locations)",
+      "teacherPopSource": "Source: Census and Statistics Department Table 110-06811 (land-based non-institutional population by District Council district, sex and age), 2025 figures, snapshot 2026-12-23. Population aged 65 or above (thousands) and its share of the district, to help tutors choose where to run classes.",
+      "dashboardTitle": "City Dashboard (official)",
+      "dashboardDesc": "The government City Dashboard brings together weather, transport and public facility data, very useful for demonstrating big data in class preparation.",
+      "dashboardLink": "DATA.GOV.HK City Dashboard ↗",
+      "dashboardSource": "Link verified 2026-12-23. This leaves our site for an official website."
+    },
+    "help": {
+      "backHome": "← Back to home",
+      "title": "Q&A, feedback and enrolment",
+      "intro": "This is a large-print common-questions search, not a real person and not an AI customer service. For questions it cannot answer, ask in person at a community support point, or call an official hotline.",
+      "faqTitle": "Common questions helper",
+      "faqSearchPlaceholder": "Type a keyword, for example password, free, print",
+      "faqEmpty": "No matching question found. No problem. Try “password”, “free” or “print”, or ask in person at a community support point.",
+      "faqQLabel": "Q: ",
+      "faqALabel": "A: ",
+      "notFoundLabel": "Cannot find the answer? ",
+      "notFound": "Go to the “Support points” page to find a nearby 友智識 (Smart Silver) support point and ask in person. If you suspect a scam, call the official number on the back of your bank card. In an emergency call 999; for carer support call 182 183.",
+      "feedbackTitle": "Learner feedback (three questions)",
+      "feedbackDesc": "Your answers are stored only on your device and are not sent to us automatically (there is no backend receiving them yet). You can export a file and give it to your tutor or community centre.",
+      "fb1Label": "1. Were the lessons hard to follow?",
+      "fb1Options": [
+        "Please choose",
+        "Very easy to follow",
+        "Just right",
+        "A bit hard",
+        "Too hard"
+      ],
+      "fb2Label": "2. Are the text and buttons big enough?",
+      "fb2Options": [
+        "Please choose",
+        "Big enough, comfortable to read",
+        "Could be bigger",
+        "Too big"
+      ],
+      "fb3Label": "3. What would you most like to learn more of?",
+      "fb3Placeholder": "For example: photos, online shopping, anti-scam",
+      "fbSave": "Save feedback (on this device only)",
+      "fbExport": "Export feedback file",
+      "fbSavedMsg": "Saved on your device (no backend, not sent automatically). To give it to your tutor, tap “Export feedback file”.",
+      "fbExportedMsg": "Feedback file exported. You can give it to your tutor or community centre.",
+      "joinTitle": "Course enrolment / organisation partnership (being prepared)",
+      "joinDesc": "The enrolment and partnership enquiry system is being prepared and there is no backend receiving forms yet. Filling this in does not send anything and does not mean enrolment has succeeded. Contact details are to be confirmed and this page will be updated when announced. Community centres interested in running classes together can first organise details in the form below and export a file for their records.",
+      "joinTypeLabel": "Which are you?",
+      "joinTypeOptions": [
+        "Learner enrolment",
+        "Organisation partnership classes",
+        "Tutor / volunteer"
+      ],
+      "joinNameLabel": "Name to use (do not enter your identity card number)",
+      "joinDistrictLabel": "District",
+      "joinDistrictPlaceholder": "For example: Sha Tin",
+      "joinMsgLabel": "What you want to learn / partner on",
+      "joinExport": "Export enquiry details (file)",
+      "joinExportedMsg": "Details exported to a file for your records. Please note: this is not successful enrolment. Please contact us formally once contact details are announced.",
+      "joinWarning": "Do not enter passwords, verification codes, identity card numbers or bank details in the form. This site collects no personal data."
+    },
+    "footer": {
+      "line1": "Lo Yau Gei Digital Academy is an education website, not a government website.",
+      "line2": "This website collects no personal data and requires no login. Learning progress, saved lessons and display settings are stored only in your browser.",
+      "line3": "For the latest arrangements of official services such as 智方便 (iAM Smart), 醫健通 (eHealth) and HA Go, official apps and official websites prevail. This site explains ideas and steps only, does not handle accounts for you, and will never ask you to enter a password, verification code or identity card number."
+    },
+    "common": {
+      "langNote": "",
+      "backHome": "← Back to home",
+      "officialSiteSuffix": " (official website)"
+    }
+  }
+}
