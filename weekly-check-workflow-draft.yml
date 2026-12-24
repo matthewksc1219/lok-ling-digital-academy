@@ -1,0 +1,50 @@
+# 草稿：交 parent 經瀏覽器加入 .github/workflows/weekly-check.yml（唔好直接改 workflow）
+name: Weekly content check（每週內容檢查）
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"   # 每週一 01:00 UTC = 香港時間 09:00
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run weekly checks
+        id: checks
+        continue-on-error: true
+        run: python3 scripts/weekly_check.py --root . --report weekly-report.md --site https://matthewksc1219.github.io/lok-ling-digital-academy/
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-report
+          path: weekly-report.md
+          retention-days: 90
+      - name: Open issue if attention needed
+        if: steps.checks.outcome == 'failure'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const report = fs.readFileSync('weekly-report.md', 'utf8');
+            const date = new Date().toISOString().slice(0, 10);
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `每週檢查報告 ${date}：有項目待覆核`,
+              body: report + '\n\n---\n由 weekly-check workflow 自動產生。處理完請關閉此 Issue。',
+              labels: ['weekly-check']
+            });

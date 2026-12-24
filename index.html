@@ -468,6 +468,14 @@ body.dark .kicker{color:var(--amber)}
 .mascot-row>div{min-width:0}
 body.contrast .hero-mascot img,body.contrast .mascot-row img{border:3px solid #fff}
 @media(max-width:820px){.hero-grid{grid-template-columns:1fr}.hero-mascot img{max-width:230px}}
+
+/* teacher password gate (frontend only, not real security) */
+.gate{position:fixed;inset:0;z-index:120;background:rgba(5,35,30,.72);display:grid;place-items:center;padding:18px}
+.gate[hidden]{display:none}
+.gate-box{background:var(--surface);color:var(--ink);border-radius:26px;padding:30px;max-width:460px;width:100%;box-shadow:var(--shadow-lift);font-size:17px;line-height:1.65}
+.gate-box h2{margin:0 0 8px;font-size:26px}
+.gate-box input{width:100%;box-sizing:border-box;min-height:56px;font-size:20px;padding:12px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);margin:12px 0}
+.gate-err{color:var(--danger);font-weight:900;min-height:1.6em}
 </style>
 </head>
 <body>
@@ -794,6 +802,7 @@ body.contrast .hero-mascot img,body.contrast .mascot-row img{border:3px solid #f
   <main class="view" id="view-teacher">
     <button class="back-btn" data-goto="home">← 返回首頁</button>
     <h2 class="section">導師專區</h2>
+    <div class="btn-row" style="margin:0 0 8px"><button class="btn ghost" id="teacherLogout">登出導師專區（呢部裝置）</button></div>
     <p class="sub">俾導師、義工同社區中心職員用：教案、開班工具同下載統計一頁睇晒。呢版用一般字體同密度；學員版維持大字大按鈕。全部免費，唔使登入，唔收集個人資料。</p>
     <div class="teacher-grid">
       <section class="card"><h3>📚 教案總覽</h3>
@@ -1022,6 +1031,18 @@ body.contrast .hero-mascot img,body.contrast .mascot-row img{border:3px solid #f
   <button data-nav="mine" class="bn-secondary"><span class="bn-icon" aria-hidden="true">⭐</span>我的</button>
 </nav>
 
+
+<div class="gate" id="teacherGate" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="gate-box">
+    <h2 id="gateTitle">🧑‍🏫 導師專區</h2>
+    <p>呢度俾導師同義工用，請輸入導師密碼。學員唔使入嚟，撳「返去學員版」就得。</p>
+    <p class="src">老實講：呢個係前端遮擋，唔係真保安；教材本身係公開免費下載，密碼只係避免學員撳錯入嚟。唔好將個人資料放喺呢度。</p>
+    <label>導師密碼<input id="gateInput" type="password" autocomplete="current-password" aria-label="導師密碼"></label>
+    <p class="gate-err" id="gateErr" aria-live="polite"></p>
+    <div class="btn-row"><button class="btn" id="gateOk">入導師專區</button>
+    <button class="btn ghost" id="gateCancel">返去學員版</button></div>
+  </div>
+</div>
 <div class="print-card" id="printCard" aria-hidden="true"></div>
 
 <script>
@@ -2078,6 +2099,30 @@ document.addEventListener('click',function(e){
   document.body.appendChild(box);
   setTimeout(function(){box.remove()},3400);
 });
+
+
+/* teacher password gate: hash only, no plaintext in page */
+var TEACHER_HASH='d63b55c12ca76111376f837947f6ccdb0a608f2688b83cd0538d309275fa09af';
+function teacherUnlocked(){try{return localStorage.getItem('lokling-teacher-ok')===TEACHER_HASH}catch(e){return false}}
+async function sha256hex(t){var b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
+  return Array.prototype.map.call(new Uint8Array(b),function(x){return x.toString(16).padStart(2,'0')}).join('')}
+function openGate(){var g=$('#teacherGate');g.hidden=false;$('#gateErr').textContent='';$('#gateInput').value='';
+  setTimeout(function(){$('#gateInput').focus()},50)}
+function closeGate(){$('#teacherGate').hidden=true}
+async function tryGate(){var v=$('#gateInput').value;var h=await sha256hex(v);
+  if(h===TEACHER_HASH){try{localStorage.setItem('lokling-teacher-ok',TEACHER_HASH)}catch(e){}
+    closeGate();show('teacher');}
+  else{$('#gateErr').textContent='⚠ 密碼唔啱，請再試一次，或者返去學員版。';$('#gateInput').select()}}
+$('#gateOk').addEventListener('click',tryGate);
+$('#gateInput').addEventListener('keydown',function(e){if(e.key==='Enter')tryGate()});
+$('#gateCancel').addEventListener('click',function(){closeGate();show('home')});
+var _lo=$('#teacherLogout');if(_lo)_lo.addEventListener('click',function(){
+  try{localStorage.removeItem('lokling-teacher-ok')}catch(e){} show('home')});
+var _showGate=show;
+show=function(view){
+  if(view==='teacher'&&!settings.simple&&!teacherUnlocked()){openGate();return}
+  _showGate(view);
+};
 
 applySettings(); renderHome(); renderCourses(); renderDownloads();
 </script>
