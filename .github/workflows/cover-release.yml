@@ -1,0 +1,64 @@
+name: Cover materials to Release v4.0（封面版教材55zip）
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # 建立/更新 Release 資產
+
+concurrency:
+  group: cover-release
+  cancel-in-progress: false
+
+jobs:
+  build-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps（字型/LibreOffice/Python套件）
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk libreoffice-impress > /dev/null
+          pip install -q python-pptx reportlab pillow weasyprint
+      - name: Generate 100 lessons and pack 55 zips
+        run: python3 scripts/build_cover_zips.py
+      - name: Verify 55 zips（數量/檔名/唔包 lok-ling-new-*）
+        run: |
+          count=$(ls cover-zip-out/*.zip | wc -l)
+          echo "zip count: $count"
+          test "$count" -eq 55
+          ! ls cover-zip-out/ | grep -q '^lok-ling-new-'
+          ls -lh cover-zip-out/
+          python3 - <<'PY'
+          import json, zipfile, pathlib
+          m = json.load(open("cover-zip-out/manifest-v4.json", encoding="utf-8"))
+          infos = [e[k] for sec in ("software", "life") for e in m[sec]
+                   for k in ("student_zip", "teacher_zip")] + list(m["all"].values())
+          assert len(infos) == 55, len(infos)
+          for i in infos:
+              p = pathlib.Path("cover-zip-out") / i["file"]
+              assert p.stat().st_size == i["size_bytes"] > 0, i["file"]
+              with zipfile.ZipFile(p) as z:
+                  assert len(z.namelist()) == i["file_count"], i["file"]
+                  assert z.testzip() is None, i["file"]
+          print("manifest/zip internal counts OK: 55")
+          PY
+      - name: Create Release v4.0 if missing and upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v4.0 --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || \
+            gh release create v4.0 --repo "$GITHUB_REPOSITORY" \
+              --title "老友記數碼學堂教材 v4.0 新封面版" \
+              --notes "軟件56堂＋生活主題44堂新封面版。學員包：筆記PDF＋Slide PDF；導師包：導師手冊＋義工陪學包＋Slide PPTX。樂樂老師陪你慢慢學，唔使驚。教育用途，內容以官方最新公布為準；唔好將密碼、驗證碼俾任何人。"
+          gh release upload v4.0 cover-zip-out/*.zip --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Spot-check download URLs
+        run: |
+          for f in lok-ling-life-all-student-44-lessons.zip lok-ling-life-all-teacher-44-lessons.zip lok-ling-all-student-100-lessons.zip lok-ling-canva-teacher-4-lessons.zip lok-ling-life-scam-drill-student-4-lessons.zip lok-ling-life-bigdata-privacy-teacher-4-lessons.zip lok-ling-teacher-volunteer-pack.zip; do
+            code=$(curl -sIL -o /dev/null -w '%{http_code}' "https://github.com/$GITHUB_REPOSITORY/releases/download/v4.0/$f")
+            echo "$f $code"; test "$code" = "200"
+          done
